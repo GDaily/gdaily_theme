@@ -12,6 +12,16 @@ require_once get_template_directory() . '/function/Core/security.php';
 require_once get_template_directory() . '/function/Core/performance.php';
 require_once get_template_directory() . '/function/Core/admin.php';
 require_once get_template_directory() . '/function/Core/feed.php';
+
+// Download features travel with the theme. Legacy MU plugins take precedence
+// during the one-time transition, so deployments cannot register hooks twice.
+if (!function_exists('gdaily_file_legacy_download_id')) {
+    require_once get_template_directory() . '/function/Downloads/routes.php';
+}
+if (!function_exists('gdaily_file_theme_template')) {
+    require_once get_template_directory() . '/function/Downloads/template.php';
+}
+
 /**
  * ==============================================================================
  * Extensions (擴展功能)

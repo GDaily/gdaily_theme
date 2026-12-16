@@ -1,7 +1,8 @@
+<?php if (post_password_required()) return; ?>
 <!-- Article metadata -->
-<div class="mt-8 pt-6 border-t border-gray-200 mx-auto max-w-4xl">
+<div class="gdaily-article-meta mt-8 pt-6 border-t border-gray-200 mx-auto max-w-4xl">
     <div class="flex flex-wrap items-center justify-between text-sm text-gray-600">
-        <div class="flex items-center space-x-4 mb-2 md:mb-0">
+        <div class="gdaily-meta-category flex items-center">
             <?php
             // 獲取文章分類 (只顯示最後一個)
             $categories = get_the_category();
@@ -16,7 +17,7 @@
             }
             ?>
         </div>
-        <div class="flex items-center space-x-4 text-xs">
+        <div class="gdaily-meta-dates flex items-center text-xs">
             <span class="flex items-center">
                 <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd"
@@ -41,6 +42,12 @@
             </span>
         </div>
     </div>
+
+    <?php
+    if (function_exists('gdaily_editorial_render_info')) {
+        echo gdaily_editorial_render_info(get_the_ID(), false);
+    }
+    ?>
 
     <!-- Publisher info (hidden structured data) -->
     <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization" style="display: none;">

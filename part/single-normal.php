@@ -1,6 +1,7 @@
-<article class="mx-auto bg-opacity-20" itemscope itemtype="https://schema.org/Article">
+<article class="mx-auto bg-opacity-20" <?php if (!function_exists('gdaily_editorial_article') || !gdaily_editorial_article(get_the_ID())): ?>itemscope itemtype="https://schema.org/Article"<?php endif; ?>>
 
     <!-- Article featured image with structured data -->
+    <?php if (!empty($args['thumbnail_url'])): ?>
     <figure class="px-3 py-10 md:px-auto" <?php if ($args['should_render_light_style'] ?? false): ?>
         style="background-color: <?php echo esc_attr($args['final_light_color']); ?>;" <?php endif; ?>>
         <img src="<?php echo esc_url($args['thumbnail_url'] ?? ''); ?>"
@@ -12,6 +13,7 @@
             style="aspect-ratio: <?php echo esc_attr($args['image_width'] / $args['image_height']); ?>; height: auto; max-width: 100%;"
             <?php endif; ?>>
     </figure>
+    <?php endif; ?>
 
     <!-- Article headline with structured data -->
     <h1 class="pt-5 pb-10 text-4xl font-extrabold text-center" itemprop="headline"

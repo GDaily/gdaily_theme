@@ -3,3 +3,4 @@
 /.vscode
 vendor/
 node_modules/
+/deploy_info.json

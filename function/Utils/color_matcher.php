@@ -246,7 +246,6 @@ function process_post_tailwind_color($post_id)
     // 檢查是否有縮圖
     $thumbnail_id = get_post_thumbnail_id($post_id);
     if (!$thumbnail_id) {
-        error_log('ColorMatcher: No thumbnail found for post ID: ' . $post_id);
         return false;
     }
 
@@ -257,8 +256,6 @@ function process_post_tailwind_color($post_id)
         return false;
     }
 
-    error_log('ColorMatcher: Processing post ID ' . $post_id . ' with image: ' . $thumbnail_serverPath);
-
     try {
         // 使用 ColorMatcher 分析顏色
         $matcher = new ColorMatcher();
@@ -267,8 +264,6 @@ function process_post_tailwind_color($post_id)
         // 設定 meta 值
         carbon_set_post_meta($post_id, 'tailwind_hex_base_color', $colorResult['tailwind_hex_base_color']);
         carbon_set_post_meta($post_id, 'tailwind_hex_light_color', $colorResult['tailwind_hex_light_color']);
-
-        error_log('ColorMatcher: Successfully saved colors for post ' . $post_id . ': base=' . $colorResult['tailwind_hex_base_color'] . ', light=' . $colorResult['tailwind_hex_light_color']);
 
         return [
             'success' => true,
@@ -291,34 +286,27 @@ function process_post_tailwind_color($post_id)
  */
 function auto_process_tailwind_color_on_save($post_id)
 {
-    error_log('ColorMatcher: auto_process_tailwind_color_on_save called for post ID: ' . $post_id);
-
     // 檢查是否為自動儲存或修訂版本
     if (wp_is_post_autosave($post_id)) {
-        error_log('ColorMatcher: Skipped - autosave for post ID: ' . $post_id);
         return;
     }
 
     if (wp_is_post_revision($post_id)) {
-        error_log('ColorMatcher: Skipped - revision for post ID: ' . $post_id);
         return;
     }
 
     // 只處理 'post' 類型的文章
     $post_type = get_post_type($post_id);
     if ($post_type !== 'post') {
-        error_log('ColorMatcher: Skipped - post type is ' . $post_type . ' not "post" for post ID: ' . $post_id);
         return;
     }
 
     // 執行顏色分析（不限制發布狀態）
-    error_log('ColorMatcher: Processing color analysis for post ID: ' . $post_id);
     process_post_tailwind_color($post_id);
 }
 
 // 使用 carbon_fields 容器保存後的 hook - 確保在 Carbon Fields 完全保存後執行
 add_action('carbon_fields_post_meta_container_saved', function ($post_id, $container) {
-    error_log('ColorMatcher: carbon_fields_post_meta_container_saved hook triggered for post ID: ' . $post_id);
     auto_process_tailwind_color_on_save($post_id);
 }, 10, 2);
 

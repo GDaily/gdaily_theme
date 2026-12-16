@@ -198,8 +198,9 @@ function gd_convert_webp_to_jpg($webp_path, $attachment_id) {
 // 輸出 <meta> 標籤
 function gd_output_meta_tags() {
     $d = gd_get_seo_data();
+    if (is_singular() && post_password_required()) return;
 
-    echo '<title>' . esc_html($d['title']) . "</title>\n";
+    // WordPress title-tag owns the document title.
     echo '<meta name="description" content="' . esc_attr($d['description']) . "\" />\n";
     echo '<link rel="canonical" href="' . esc_url($d['url']) . "\" />\n";
 
@@ -251,6 +252,7 @@ add_action('wp_head', 'gd_output_meta_tags', 5);
 // JSON-LD @graph
 function gd_output_json_ld() {
     $d = gd_get_seo_data();
+    if (is_singular() && post_password_required()) return;
     $logo = gd_get_site_logo();
 
     $graph = [];
@@ -364,7 +366,7 @@ function gd_output_json_ld() {
 
     $data = [
         "@context" => "https://schema.org",
-        "@graph"   => $graph
+        "@graph"   => apply_filters('gdaily_seo_graph', $graph)
     ];
 
     echo '<script type="application/ld+json" class="yoast-schema-graph">' . wp_json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";

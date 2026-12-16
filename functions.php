@@ -23,6 +23,11 @@ require_once get_template_directory() . '/function/Extensions/carbon_fields.php'
 /* SEO Meta */
 require_once get_template_directory() . '/function/Extensions/seoMeta.php';
 
+// Keep editorial features deployable with the theme; an existing MU plugin takes precedence.
+if (!function_exists('gdaily_editorial_article')) {
+    require_once get_template_directory() . '/function/Extensions/editorial.php';
+}
+
 /* 廣告插入 */
 require_once get_template_directory() . '/function/Extensions/adsense_inserter.php';
 

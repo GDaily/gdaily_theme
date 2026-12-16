@@ -1,4 +1,4 @@
-<article class="mx-auto bg-opacity-20 " itemscope itemtype="https://schema.org/Article" id="post-<?php the_ID(); ?>"
+<article class="mx-auto bg-opacity-20 " <?php if (!function_exists('gdaily_editorial_article') || !gdaily_editorial_article(get_the_ID())): ?>itemscope itemtype="https://schema.org/Article"<?php endif; ?> id="post-<?php the_ID(); ?>"
     <?php post_class(); ?>>
 
     <figure class="py-3 pt-10 text-center md:py-10" <?php if ($args['should_render_light_style'] ?? false): ?>

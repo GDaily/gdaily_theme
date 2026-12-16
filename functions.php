@@ -2,6 +2,9 @@
 
 require_once __DIR__ . '/vendor/autoload.php';
 
+// Independent add-ons are registered in plugins/loader.php.
+require_once __DIR__ . '/plugins/loader.php';
+
 /**
  * ==============================================================================
  * Core Functionality (核心功能)

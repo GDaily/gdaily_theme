@@ -1,24 +1,36 @@
 <?php
 /*自定義搜尋功能 - 使用 gs 參數*/
 
-// 禁用原本的 s 參數搜尋，直接404
+// 前台舊搜尋網址統一導向自訂搜尋；後台文章列表仍使用 WordPress 的 s。
 function block_default_search()
 {
-    if (isset($_GET['s']) && !empty($_GET['s']) && !isset($_GET['gs'])) {
-        global $wp_query;
-        $wp_query->set_404();
-        status_header(404);
-        nocache_headers();
+    if (!is_admin() && isset($_GET['s']) && !isset($_GET['gs']) && is_string($_GET['s'])) {
+        $term = sanitize_text_field(wp_unslash($_GET['s']));
+        if ($term === '') return;
+        $args = ['gs' => $term];
+        $paged = (int) get_query_var('paged');
+        if ($paged > 1) $args['paged'] = $paged;
+        wp_safe_redirect(add_query_arg($args, home_url('/')), 302);
+        exit;
     }
 }
-add_action('template_redirect', 'block_default_search');
+add_action('template_redirect', 'block_default_search', 1);
+
+// WordPress 官方前台工具列的搜尋框也使用 gs，不修改核心程式。
+add_action('admin_bar_menu', static function ($admin_bar): void {
+    if (is_admin()) return;
+    $node = $admin_bar->get_node('search');
+    if (!$node) return;
+    $node->title = str_replace('name="s"', 'name="gs"', $node->title);
+    $admin_bar->add_node((array) $node);
+}, 10000);
 
 // 攔截並處理 gs 參數的搜尋請求
 function intercept_custom_search()
 {
     // 只在主頁且有 gs 參數時觸發
-    if (is_home() && isset($_GET['gs']) && !empty($_GET['gs'])) {
-        $search_term = sanitize_text_field($_GET['gs']);
+    if (is_home() && isset($_GET['gs']) && get_custom_search_query() !== '') {
+        $search_term = get_custom_search_query();
 
         // 載入搜尋模板
         global $wp_query;
@@ -43,7 +55,7 @@ add_action('template_redirect', 'intercept_custom_search');
 function get_custom_search_query()
 {
     if (isset($_GET['gs'])) {
-        return sanitize_text_field($_GET['gs']);
+        return is_string($_GET['gs']) ? sanitize_text_field(wp_unslash($_GET['gs'])) : '';
     }
     return get_search_query();
 }

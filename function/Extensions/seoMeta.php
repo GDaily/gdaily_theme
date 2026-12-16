@@ -300,7 +300,7 @@ function gd_output_json_ld() {
             "@type" => "SearchAction",
             "target" => [
                 "@type" => "EntryPoint",
-                "urlTemplate" => $d['site_url'] . "?s={search_term_string}"
+                "urlTemplate" => $d['site_url'] . "?gs={search_term_string}"
             ],
             "query-input" => [
                 "@type" => "PropertyValueSpecification",

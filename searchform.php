@@ -13,7 +13,7 @@
             id="search-field"
             class="search-field flex-1 px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             placeholder="<?php echo esc_attr_x('輸入搜尋關鍵字...', 'placeholder', 'textdomain'); ?>"
-            value="<?php echo get_search_query(); ?>"
+            value="<?php echo esc_attr(get_custom_search_query()); ?>"
             name="gs"
             autocomplete="off"
             required />

@@ -95,8 +95,20 @@ final class Scan {
             $item = $catalog->items[$id];
             $files = $catalog->files($id);
             $blocked = is_wp_error($files) ? $files->get_error_message() : '';
+            $shared = [];
+            if ($blocked && $files->get_error_code() === 'shared') {
+                foreach ($files->get_error_data('shared') as $owner => $paths) {
+                    $attachment = $catalog->items[$owner];
+                    $shared[] = [
+                        'id' => $owner,
+                        'title' => $attachment['post_title'] ?: wp_basename($attachment['file']),
+                        'edit' => get_edit_post_link($owner, 'raw'),
+                        'paths' => array_keys($paths),
+                    ];
+                }
+            }
             $bytes = $blocked ? 0 : array_sum(array_column($files, 'bytes'));
-            $rows[] = ['id' => $id, 'title' => $item['post_title'] ?: wp_basename($item['file']), 'file' => $item['file'], 'date' => substr($item['post_date'], 0, 10), 'thumbnail' => esc_url_raw(wp_get_attachment_image_url($id, 'thumbnail') ?: wp_mime_type_icon($id)), 'edit' => get_edit_post_link($id, 'raw'), 'files' => $blocked ? 0 : count($files), 'size' => size_format($bytes), 'blocked' => $blocked];
+            $rows[] = ['id' => $id, 'title' => $item['post_title'] ?: wp_basename($item['file']), 'file' => $item['file'], 'date' => substr($item['post_date'], 0, 10), 'thumbnail' => esc_url_raw(wp_get_attachment_image_url($id, 'thumbnail') ?: wp_mime_type_icon($id)), 'edit' => get_edit_post_link($id, 'raw'), 'files' => $blocked ? 0 : count($files), 'size' => size_format($bytes), 'blocked' => $blocked, 'shared' => $shared];
         }
         return self::progress($state) + ['rows' => $rows, 'page' => $page, 'pages' => $pages, 'matches' => count($ids)];
     }

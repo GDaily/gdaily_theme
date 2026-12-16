@@ -53,6 +53,30 @@
             const id = document.createElement('small'); id.textContent = '#' + item.id; info.append(link, id); media.append(image, info); row.append(media);
             const file = document.createElement('td'); file.textContent = item.file;
             if (item.blocked) { const note = document.createElement('p'); note.className = 'gdaily-mc-protected'; note.textContent = item.blocked; file.append(note); }
+            if (item.shared?.length) {
+                const attachments = document.createElement('ul');
+                for (const shared of item.shared) {
+                    const entry = document.createElement('li');
+                    const label = `${shared.title} (#${shared.id})`;
+                    if (shared.edit) {
+                        const edit = document.createElement('a');
+                        edit.href = shared.edit;
+                        edit.target = '_blank';
+                        edit.rel = 'noopener';
+                        edit.textContent = label;
+                        entry.append(edit);
+                    } else {
+                        entry.textContent = label;
+                    }
+                    for (const path of shared.paths) {
+                        const line = document.createElement('div');
+                        line.textContent = path;
+                        entry.append(line);
+                    }
+                    attachments.append(entry);
+                }
+                file.append(attachments);
+            }
             row.append(file);
             const size = document.createElement('td'); size.textContent = `${item.files} 個檔案 / ${item.size}`; row.append(size);
             const date = document.createElement('td'); date.textContent = item.date; row.append(date); body.append(row);

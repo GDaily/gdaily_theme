@@ -82,12 +82,18 @@ final class Catalog {
                 if (isset($stems[self::stem($name)]) && preg_match('/(?:-\d+x\d+)?\.(?:jpe?g|png|gif|webp|avif)$/i', $name)) $paths[] = $entry->getPathname();
             }
         }
-        $files = [];
-        foreach (array_unique($paths) as $path) {
+        $paths = array_unique($paths);
+        $shared = [];
+        foreach ($paths as $path) {
             $relative_path = ltrim(substr(wp_normalize_path($path), strlen($base)), '/');
             foreach (($this->paths[$relative_path] ?? []) as $owner => $_) {
-                if ($owner !== $id) return new \WP_Error('shared', '檔案與其他媒體附件共用，已保護。');
+                if ($owner !== $id) $shared[$owner][$relative_path] = true;
             }
+        }
+        if ($shared) return new \WP_Error('shared', '檔案與其他媒體附件共用，已保護。', $shared);
+
+        $files = [];
+        foreach ($paths as $path) {
             if (file_exists($path)) {
                 $real = realpath($path);
                 if (!$real || !str_starts_with(wp_normalize_path($real), wp_normalize_path($root) . '/') || is_link($path)) return new \WP_Error('path', '附件包含外部或符號連結檔案，已保護。');

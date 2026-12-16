@@ -1,5 +1,8 @@
 <?php
 namespace GDaily\MediaCleaner;
+
+use GDaily\MediaSafety\Catalog;
+use GDaily\MediaSafety\References;
 defined('ABSPATH') || exit;
 
 final class Scan {

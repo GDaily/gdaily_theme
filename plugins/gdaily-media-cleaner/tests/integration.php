@@ -4,7 +4,7 @@ if (PHP_SAPI !== 'cli' || !in_array('--fixtures-only', $argv ?? [], true)) exit(
 $_SERVER['HTTP_ACCEPT_ENCODING'] = '';
 require dirname(__DIR__, 6) . '/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
-use GDaily\MediaCleaner\Catalog;
+use GDaily\MediaSafety\Catalog;
 use GDaily\MediaCleaner\Deletion;
 use GDaily\MediaCleaner\Scan;
 wp_set_current_user(1);

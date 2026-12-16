@@ -6,8 +6,8 @@
  */
 namespace GDaily\MediaCleaner;
 defined('ABSPATH') || exit;
-require_once __DIR__ . '/includes/Catalog.php';
-require_once __DIR__ . '/includes/References.php';
+require_once dirname(__DIR__) . '/shared/Catalog.php';
+require_once dirname(__DIR__) . '/shared/References.php';
 require_once __DIR__ . '/includes/Scan.php';
 require_once __DIR__ . '/includes/Deletion.php';
 require_once __DIR__ . '/includes/Admin.php';

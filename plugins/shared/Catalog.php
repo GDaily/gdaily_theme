@@ -1,5 +1,5 @@
 <?php
-namespace GDaily\MediaCleaner;
+namespace GDaily\MediaSafety;
 defined('ABSPATH') || exit;
 
 final class Catalog {

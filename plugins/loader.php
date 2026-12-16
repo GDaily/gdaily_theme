@@ -3,6 +3,7 @@
 defined('ABSPATH') || exit;
 $gdaily_addons = apply_filters('gdaily_theme_plugins', [
     'gdaily-media-cleaner' => true,
+    'gdaily-post-media' => true,
 ]);
 foreach ($gdaily_addons as $slug => $enabled) {
     if (!$enabled || !is_string($slug) || !preg_match('/^[a-z0-9-]+$/D', $slug)) continue;

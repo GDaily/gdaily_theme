@@ -1,5 +1,5 @@
 <?php
-namespace GDaily\MediaCleaner;
+namespace GDaily\MediaSafety;
 defined('ABSPATH') || exit;
 
 final class References {
@@ -59,11 +59,14 @@ final class References {
         return array_values(array_unique($files));
     }
 
-    public static function rows(string $phase, int $cursor, int $limit = 500): array {
+    public static function rows(string $phase, int $cursor, int $limit = 500, int $replaced_post = 0): array {
         global $wpdb;
+        // Replacing a picture may leave its URL in this article's revision history.
+        $skip_revisions = $replaced_post ? $wpdb->prepare(" AND NOT (p.post_type='revision' AND p.post_parent=%d)", $replaced_post) : '';
+        $skip_provenance = $replaced_post ? " AND NOT (p.post_type='attachment' AND pm.meta_key='_gdaily_pm_source')" : '';
         switch ($phase) {
-            case 'posts': $sql = "SELECT ID AS scan_cursor, CONCAT(post_content,' ',post_excerpt) AS scan_value FROM {$wpdb->posts} WHERE ID>%d ORDER BY ID LIMIT %d"; break;
-            case 'postmeta': $sql = "SELECT pm.meta_id AS scan_cursor, pm.meta_value AS scan_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID=pm.post_id WHERE pm.meta_id>%d AND (p.post_type<>'attachment' OR pm.meta_key NOT IN ('_wp_attached_file','_wp_attachment_metadata','_wp_attachment_backup_sizes','_wp_attachment_image_alt')) ORDER BY pm.meta_id LIMIT %d"; break;
+            case 'posts': $sql = "SELECT ID AS scan_cursor, CONCAT(post_content,' ',post_excerpt) AS scan_value FROM {$wpdb->posts} p WHERE ID>%d $skip_revisions ORDER BY ID LIMIT %d"; break;
+            case 'postmeta': $sql = "SELECT pm.meta_id AS scan_cursor, pm.meta_value AS scan_value FROM {$wpdb->postmeta} pm INNER JOIN {$wpdb->posts} p ON p.ID=pm.post_id WHERE pm.meta_id>%d AND (p.post_type<>'attachment' OR pm.meta_key NOT IN ('_wp_attached_file','_wp_attachment_metadata','_wp_attachment_backup_sizes','_wp_attachment_image_alt')) $skip_revisions $skip_provenance ORDER BY pm.meta_id LIMIT %d"; break;
             case 'options':
                 $skip = " AND option_name NOT LIKE '" . $wpdb->esc_like('_transient_') . "%' AND option_name NOT LIKE '" . $wpdb->esc_like('_site_transient_') . "%'";
                 $sql = "SELECT option_id AS scan_cursor, option_value AS scan_value FROM {$wpdb->options} WHERE option_id>%d $skip ORDER BY option_id LIMIT %d"; break;
@@ -77,7 +80,7 @@ final class References {
         return $rows ?: [];
     }
 
-    public static function fresh(int $id, Catalog $catalog): ?string {
+    public static function fresh(int $id, Catalog $catalog, int $replaced_post = 0): ?string {
         $used = [];
         // Only index the requested target when rechecking; ownership information remains intact.
         $target = clone $catalog;
@@ -95,7 +98,7 @@ final class References {
                 }
             } else {
                 $cursor = 0;
-                while ($rows = self::rows($phase, $cursor, 1000)) {
+                while ($rows = self::rows($phase, $cursor, 1000, $replaced_post)) {
                     foreach ($rows as $row) {
                         self::consume((string) $row['scan_value'], $target, $used, $phase);
                         $cursor = (int) $row['scan_cursor'];

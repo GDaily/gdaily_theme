@@ -193,6 +193,16 @@ function telegram_update(\WP_REST_Request $request): \WP_REST_Response
                 'callback_query_id' => $query['id'],
                 'text' => '已確認，請回到原本的瀏覽器。',
             ]);
+            bot_request('editMessageText', [
+                'chat_id' => $chat['id'],
+                'message_id' => $query['message']['message_id'],
+                'text' => '登入已確認。請回到原本開啟 QR Code 的瀏覽器，頁面將自動完成登入。'
+                    . "\n也可以點選下方按鈕返回文章留言。",
+                'reply_markup' => wp_json_encode(['inline_keyboard' => [[[
+                    'text' => '返回瀏覽器',
+                    'url' => get_permalink($session['post']) . '#comments',
+                ]]]]),
+            ]);
         } else {
             bot_request('sendMessage', [
                 'chat_id' => $chat['id'],

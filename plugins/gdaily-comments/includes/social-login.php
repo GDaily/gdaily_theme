@@ -52,7 +52,7 @@ function start_login(): void
     nocache_headers();
 
     $provider = request_value('provider');
-    if (!in_array($provider, ['google', 'telegram'], true)) {
+    if (!in_array($provider, ['google', 'telegram', 'github'], true)) {
         login_error();
     }
 
@@ -71,6 +71,19 @@ function start_login(): void
         'telegram_oidc' => $provider === 'telegram' && telegram_oidc_enabled(),
     ], 10 * MINUTE_IN_SECONDS);
     setcookie('gdaily_comment_state', $state, cookie_options(time() + 10 * MINUTE_IN_SECONDS));
+
+    if ($provider === 'github' && getenv('GITHUB_CLIENT_ID') && getenv('GITHUB_CLIENT_SECRET')) {
+        $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
+        wp_redirect('https://github.com/login/oauth/authorize?' . http_build_query([
+            'client_id' => getenv('GITHUB_CLIENT_ID'),
+            'redirect_uri' => provider_callback(),
+            'scope' => '',
+            'state' => $state,
+            'code_challenge' => $challenge,
+            'code_challenge_method' => 'S256',
+        ], '', '&', PHP_QUERY_RFC3986));
+        exit;
+    }
 
     if ($provider === 'telegram' && telegram_oidc_enabled()) {
         start_telegram_oidc($state, $verifier, request_value('mode') === 'qr');
@@ -207,6 +220,7 @@ function finish_login(): void
     $provider = $session['provider'];
     [$subject, $name] = match ($provider) {
         'google' => google_profile($session['verifier']),
+        'github' => github_profile($session['verifier']),
         'telegram' => !empty($session['telegram_oidc'])
             ? telegram_oidc_profile($session['verifier'], $state)
             : telegram_profile(),
@@ -249,4 +263,45 @@ function social_user(string $provider, string $subject, string $name): \WP_User
     }
 
     return $user;
+}
+
+
+function github_profile(string $verifier): array
+{
+    $code = request_value('code');
+    if ($code === '') {
+        login_error();
+    }
+
+    $token = provider_json(wp_remote_post('https://github.com/login/oauth/access_token', [
+        'timeout' => 8,
+        'redirection' => 0,
+        'headers' => ['Accept' => 'application/json'],
+        'body' => [
+            'client_id' => getenv('GITHUB_CLIENT_ID'),
+            'client_secret' => getenv('GITHUB_CLIENT_SECRET'),
+            'code' => $code,
+            'redirect_uri' => provider_callback(),
+            'code_verifier' => $verifier,
+        ],
+    ]));
+    if (!is_string($token['access_token'] ?? null) || $token['access_token'] === '') {
+        login_error();
+    }
+
+    $profile = provider_json(wp_remote_get('https://api.github.com/user', [
+        'timeout' => 8,
+        'redirection' => 0,
+        'headers' => [
+            'Authorization' => 'Bearer ' . $token['access_token'],
+            'Accept' => 'application/vnd.github+json',
+            'User-Agent' => 'GDaily-Comments',
+        ],
+    ]));
+    $id = $profile['id'] ?? null;
+    if ((!is_int($id) && !is_string($id)) || !ctype_digit((string) $id) || (int) $id <= 0) {
+        login_error();
+    }
+    $name = $profile['name'] ?? $profile['login'] ?? 'GitHub 使用者';
+    return [(string) $id, is_string($name) ? $name : 'GitHub 使用者'];
 }

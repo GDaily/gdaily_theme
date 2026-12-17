@@ -448,3 +448,48 @@
         grid-column: 2;
     }
 }
+
+.gdaily-telegram-choice {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+.gdaily-telegram-choice > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: #e8f7fd;
+    color: var(--comment-accent);
+    font-size: .875rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+.gdaily-telegram-choice > summary::-webkit-details-marker {
+    display: none;
+}
+.gdaily-telegram-choice > summary:hover {
+    background: #d9f0fc;
+}
+.gdaily-telegram-choice > summary:focus-visible {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+}
+.gdaily-telegram-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding-top: .6rem;
+}
+.gdaily-comments .gdaily-telegram-options a {
+    flex: 1 1 6rem;
+    padding: .5rem .75rem;
+    background: white;
+    border-color: #dcecf4;
+}
+.gdaily-telegram-choice[open] .gdaily-choice-arrow {
+    transform: rotate(180deg);
+}

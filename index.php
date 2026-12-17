@@ -10,7 +10,7 @@
  		fetchpriority="high"
  		loading="eager">
 
- 	<div class="relative grid grid-cols-1 px-5 py-16 gap-y-10 gap-x-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+ 	<div id="gdaily-home-posts" class="relative grid grid-cols-1 px-5 py-16 gap-y-10 gap-x-4 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
 
 
 
@@ -50,3 +50,7 @@
 
  <?php
 	get_footer();
+
+    if (is_front_page() && $post_num > 0) {
+        do_action('gdaily_homepage_rendered');
+    }

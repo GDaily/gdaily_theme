@@ -11,6 +11,7 @@ require_once __DIR__ . '/plugins/loader.php';
  * ==============================================================================
  */
 require_once get_template_directory() . '/function/Core/theme-setup.php';
+require_once get_template_directory() . '/function/Core/site-icon.php';
 require_once get_template_directory() . '/function/Core/security.php';
 require_once get_template_directory() . '/function/Core/performance.php';
 require_once get_template_directory() . '/function/Core/homepage-cache.php';

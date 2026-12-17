@@ -16,7 +16,7 @@ async function poll() {
         status.textContent = "QR Code 已過期，請返回留言重新開啟。";
         return;
     }
-    const url = new URL(form.action);
+    const url = new URL(form.getAttribute("action"), window.location.href);
     url.searchParams.set("action", "gdaily_telegram_qr_status");
     url.searchParams.set("token", form.elements.token.value);
     try {

@@ -91,7 +91,7 @@ function qr_page(): void
     <p><a href="<?php echo esc_url(get_permalink($post) . '#comments'); ?>">返回留言</a></p>
     </main>
     <script src="<?php echo esc_url(get_theme_file_uri('plugins/gdaily-comments/assets/qrcode.min.js')); ?>"></script>
-    <script src="<?php echo esc_url(get_theme_file_uri('plugins/gdaily-comments/assets/telegram-qr.js')); ?>" defer></script>
+    <script src="<?php echo esc_url(add_query_arg('ver', filemtime(__DIR__ . '/../assets/telegram-qr.js'), get_theme_file_uri('plugins/gdaily-comments/assets/telegram-qr.js'))); ?>" defer></script>
     </body></html>
     <?php
     exit;

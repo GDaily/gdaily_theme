@@ -125,6 +125,19 @@ function qr_finish(): void
     exit;
 }
 
+// Permit the signed bot callback through sites that restrict anonymous REST access.
+add_filter('rest_authentication_errors', static function ($result) {
+    $route = $GLOBALS['wp']->query_vars['rest_route'] ?? '';
+    $secret = getenv('TELEGRAM_WEBHOOK_SECRET');
+    $provided = $_SERVER['HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN'] ?? '';
+    if (qr_enabled() && $route === '/gdaily-comments/v1/telegram'
+        && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+        && $secret && is_string($provided) && hash_equals($secret, $provided)) {
+        return null;
+    }
+    return $result;
+}, PHP_INT_MAX);
+
 add_action('rest_api_init', static function (): void {
     register_rest_route('gdaily-comments/v1', '/telegram', [
         'methods' => 'POST',

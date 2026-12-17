@@ -1,0 +1,8 @@
+body { margin: 0; padding: 2rem 1rem; font-family: system-ui, sans-serif; background: #f8fafc; color: #172033; }
+main { max-width: 28rem; margin: auto; padding: 1.5rem; border-radius: 1.5rem; background: #fff; text-align: center; }
+h1 { font-size: 1.4rem; }
+p { line-height: 1.7; }
+#telegram-qr { width: 240px; margin: 1.5rem auto; border: 12px solid white; }
+#telegram-qr img { display: block; }
+a { color: #03658d; }
+strong { letter-spacing: .15em; color: #03658d; }

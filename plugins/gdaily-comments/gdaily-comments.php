@@ -4,6 +4,7 @@ namespace GDaily\Comments;
 defined('ABSPATH') || exit;
 
 require_once __DIR__ . '/includes/social-login.php';
+require_once __DIR__ . '/includes/telegram-qr.php';
 
 add_action('wp_enqueue_scripts', static function (): void {
     if (!is_singular() || post_password_required() || (!comments_open() && !get_comments_number())) {
@@ -40,7 +41,7 @@ add_action('comment_form_top', static function (): void {
         $providers['google'] = '使用 Google 登入';
     }
     if (getenv('TELEGRAM_BOT_TOKEN')) {
-        $providers['telegram'] = '使用 Telegram 登入';
+        $providers['telegram'] = 'Telegram 網頁登入';
     }
     if (!$providers) {
         return;
@@ -57,6 +58,13 @@ add_action('comment_form_top', static function (): void {
             ? '<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.6 20.5H24v8h11.2C33.8 33.2 29.5 36 24 36a12 12 0 1 1 8.5-20.5l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.5Z"/><path fill="#34A853" d="m6.3 33.1 6.5-5A12 12 0 0 0 24 36c3 0 5.6-.9 7.6-2.5l6.2 5.1A20 20 0 0 1 6.3 33.1Z"/><path fill="#FBBC05" d="m6.3 14.9 6.5 5a12 12 0 0 0 0 8.2l-6.5 5a20 20 0 0 1 0-18.2Z"/><path fill="#EA4335" d="m6.3 14.9 6.5 5A12 12 0 0 1 24 12c3.3 0 6.3 1.3 8.5 3.5l5.7-5.7A20 20 0 0 0 6.3 14.9Z"/></svg>'
             : '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="m18.5 6.2-2.4 11.3c-.2.8-.7 1-1.3.6l-3.7-2.7-1.8 1.7c-.2.2-.4.4-.7.4l.3-3.8 6.9-6.2c.3-.3-.1-.5-.5-.2l-8.5 5.4-3.6-1.1c-.8-.2-.8-.8.2-1.2l13.9-5.3c.6-.2 1.2.2 1 .9Z"/></svg>';
         printf('<a href="%s">%s<span>%s</span></a>', esc_url($url), $logo, esc_html($label));
+    }
+    if (getenv('GDAILY_TELEGRAM_QR_ENABLED') === '1' && getenv('TELEGRAM_WEBHOOK_SECRET')) {
+        $qr_url = add_query_arg([
+            'action' => 'gdaily_telegram_qr',
+            'post_id' => get_queried_object_id(),
+        ], admin_url('admin-post.php'));
+        printf('<a href="%s"><span aria-hidden="true">▦</span><span>Telegram 掃碼登入</span></a>', esc_url($qr_url));
     }
     echo '</div>';
 });

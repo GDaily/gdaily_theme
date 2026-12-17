@@ -209,6 +209,17 @@ function finish_login(): void
         login_error();
     }
 
+    $user = social_user($provider, $subject, $name);
+
+    wp_set_current_user($user->ID);
+    wp_set_auth_cookie($user->ID);
+    do_action('wp_login', $user->user_login, $user);
+    wp_safe_redirect(get_permalink($session['post']) . '#comments');
+    exit;
+}
+
+function social_user(string $provider, string $subject, string $name): \WP_User
+{
     $identity = hash('sha256', $provider . ':' . $subject);
     $login = 'gd_comment_' . substr($identity, 0, 40);
     $user = get_user_by('login', $login);
@@ -230,9 +241,5 @@ function finish_login(): void
         login_error();
     }
 
-    wp_set_current_user($user->ID);
-    wp_set_auth_cookie($user->ID);
-    do_action('wp_login', $user->user_login, $user);
-    wp_safe_redirect(get_permalink($session['post']) . '#comments');
-    exit;
+    return $user;
 }

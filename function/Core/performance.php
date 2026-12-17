@@ -40,17 +40,6 @@ function add_cache_headers()
     }
 }
 
-// 壓縮輸出
-function enable_gzip_compression()
-{
-    if (!ob_get_level() && extension_loaded('zlib') && !headers_sent()) {
-        if (substr_count($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip')) {
-            ob_start('ob_gzhandler');
-        }
-    }
-}
-add_action('init', 'enable_gzip_compression');
-
 // 預載入關鍵頁面
 function add_page_prefetch()
 {

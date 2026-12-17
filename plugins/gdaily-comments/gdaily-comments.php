@@ -74,7 +74,7 @@ add_action('comment_form_top', static function (): void {
                 'post_id' => get_queried_object_id(),
             ], admin_url('admin-post.php'));
             echo '<details class="gdaily-telegram-choice">';
-            printf('<summary>%s<span>Telegram 登入</span><span class="gdaily-choice-arrow" aria-hidden="true">⌄</span></summary>', $logo);
+            printf('<summary>%s<span>Telegram 登入</span></summary>', $logo);
             echo '<div class="gdaily-telegram-options">';
             printf('<a href="%s">網頁登入</a>', esc_url($url));
             printf('<a href="%s">掃 QR Code</a>', esc_url($qr_url));

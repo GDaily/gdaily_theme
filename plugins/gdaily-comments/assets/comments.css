@@ -490,9 +490,6 @@
     background: white;
     border-color: #dcecf4;
 }
-.gdaily-telegram-choice[open] .gdaily-choice-arrow {
-    transform: rotate(180deg);
-}
 
 .gdaily-telegram-choice {
     position: relative;

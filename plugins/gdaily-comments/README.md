@@ -20,3 +20,9 @@
 啟用設定為 `GDAILY_TELEGRAM_QR_ENABLED=1` 與隨機 `TELEGRAM_WEBHOOK_SECRET`。部署後須將 Bot webhook 設為 `https://www.gdaily.org/wp-json/gdaily-comments/v1/telegram`，並以 Bot API 的 `secret_token` 設定相同 secret。註冊之前檢查現有 webhook，避免覆寫其他服務。WSL 沒有公開 webhook，因此本地尚未接收真人 Bot 確認事件。
 
 QRCode.js 1.0.0 為本地提供的 MIT 授權程式，授權見 assets/qrcode.LICENSE。QR 內容由瀏覽器產生。
+
+## Telegram 官方 OAuth
+
+設定 `TELEGRAM_CLIENT_ID`、`TELEGRAM_CLIENT_SECRET` 後，網頁與 QR 入口優先使用官方 OIDC，登入程式使用 Authorization Code、PKCE、nonce，並以官方 JWKS 的 RS256 公鑰驗證 ID token。BotFather 的 Redirect URI 為 `https://www.gdaily.org/wp-admin/admin-post.php?action=gdaily_comment_callback`，Trusted Origin 為 `https://www.gdaily.org`，Signing Algorithm 保持 RS256。官方頁面處理手機確認與桌面回呼。
+
+QR 入口使用官方授權頁面自身 QR 選項使用的 `force_qr=1` 參數。此參數可於目前頁面驗證，尚未列於公開 OIDC 參數表，後續須隨官方介面變更驗收。身分對應使用簽章驗證後的 profile `id`，沿用舊 Widget 和 Bot QR 建立的帳號。既有 Bot webhook 仍可完成部署前未過期的驗證。

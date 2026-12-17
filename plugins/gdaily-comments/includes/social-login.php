@@ -68,8 +68,13 @@ function start_login(): void
         'post' => $post->ID,
         'provider' => $provider,
         'verifier' => $verifier,
+        'telegram_oidc' => $provider === 'telegram' && telegram_oidc_enabled(),
     ], 10 * MINUTE_IN_SECONDS);
     setcookie('gdaily_comment_state', $state, cookie_options(time() + 10 * MINUTE_IN_SECONDS));
+
+    if ($provider === 'telegram' && telegram_oidc_enabled()) {
+        start_telegram_oidc($state, $verifier, request_value('mode') === 'qr');
+    }
 
     if ($provider === 'google' && getenv('GOOGLE_CLIENT_ID') && getenv('GOOGLE_CLIENT_SECRET')) {
         $challenge = rtrim(strtr(base64_encode(hash('sha256', $verifier, true)), '+/', '-_'), '=');
@@ -202,7 +207,9 @@ function finish_login(): void
     $provider = $session['provider'];
     [$subject, $name] = match ($provider) {
         'google' => google_profile($session['verifier']),
-        'telegram' => telegram_profile(),
+        'telegram' => !empty($session['telegram_oidc'])
+            ? telegram_oidc_profile($session['verifier'], $state)
+            : telegram_profile(),
         default => login_error(),
     };
     if (!is_string($subject) || !preg_match('/\A[A-Za-z0-9_.:-]{1,255}\z/', $subject)) {

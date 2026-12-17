@@ -1,0 +1,12 @@
+@import "tailwindcss/base";
+
+/* Common first-paint colors and type rendering. */
+:where(body[class~="bg-white"]) {
+    @apply bg-white;
+}
+:where(body[class~="text-gray-900"]) {
+    @apply text-gray-900;
+}
+:where(body[class~="antialiased"]) {
+    @apply antialiased;
+}

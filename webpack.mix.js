@@ -33,6 +33,8 @@ mix.js("resources/js/app.js", "js")
 
 // CSS 編譯與優化 - 使用 postcss.config.js
 mix.postCss("resources/css/app.css", "css")
+  .postCss("resources/css/critical.css", "css")
+  .postCss("resources/css/editorial.css", "css")
   .postCss("resources/css/editor-style.css", "css")
 
 // 生產環境額外優化

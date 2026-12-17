@@ -1,0 +1,86 @@
+.gdaily-editorial {
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    font-size: .875rem;
+    line-height: 1.8;
+    color: #4b5563;
+    border-block: 1px solid #d9dee5;
+    padding: 1rem 0;
+    margin: 0 0 1.75rem;
+}
+.gdaily-editorial a,.gdaily-editorial-footer a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.gdaily-editorial-footer {
+    letter-spacing: normal;
+    margin-top: .75rem;
+    font-size: .875rem;
+    line-height: 1.8;
+    color: #4b5563;
+    overflow-wrap: anywhere;
+}
+.gdaily-editorial-footer p {
+    margin: .5rem 0;
+}
+@media(max-width:600px) {
+    .gdaily-editorial {
+        flex-direction: column;
+        gap: .25rem;
+    }
+}
+.gdaily-article-meta {
+    display: flex;
+    align-items: center;
+    gap: .5rem 1.25rem;
+}
+.gdaily-article-meta>div:first-child {
+    display: contents;
+}
+.gdaily-meta-category {
+    flex-shrink: 0;
+}
+.gdaily-meta-dates {
+    gap: 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.gdaily-article-meta .gdaily-editorial-footer {
+    display: flex;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin: 0;
+    min-width: 0;
+}
+.gdaily-article-meta .gdaily-editorial-footer p {
+    margin: 0;
+}
+@media(max-width:767px) {
+    .gdaily-article-meta {
+        flex-wrap: wrap;
+        gap: .5rem 1rem;
+    }
+    .gdaily-meta-dates {
+        order: 0;
+        flex-basis: 100%;
+        gap: .75rem;
+        font-size: 12px;
+    }
+    .gdaily-meta-category {
+        order: 1;
+    }
+    .gdaily-article-meta .gdaily-editorial-footer {
+        order: 2;
+        flex: 1;
+        flex-wrap: wrap;
+    }
+    .gdaily-meta-dates>span {
+        white-space: nowrap;
+    }
+    .gdaily-meta-dates svg {
+        flex-shrink: 0;
+    }
+}

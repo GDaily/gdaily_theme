@@ -65,31 +65,39 @@ function tailpress_enqueue_scripts()
     }
 
 
-    $app_css_time  = filemtime(get_template_directory() . '/css/app.css');
     $app_js_time = filemtime(get_template_directory() . '/js/app.js');
 
-
-
-    // wp_enqueue_style('tailpress', tailpress_asset('css/app.css'), array(), $app_css_time); // 改為內聯渲染，見下方 tailpress_inline_css 函數
-    // Load app.js in footer
     wp_enqueue_script('tailpress', tailpress_asset('js/app.js'), array(), $app_js_time, true);
 }
 
 add_action('wp_enqueue_scripts', 'tailpress_enqueue_scripts');
 
 /**
- * Inline Critical CSS (tailpress app.css)
+ * Print a versioned theme stylesheet at its original cascade position.
  */
-function tailpress_inline_css()
+function gdaily_print_theme_stylesheet(string $path, string $id): void
 {
-    $css_file = get_template_directory() . '/css/app.css';
-    if (file_exists($css_file)) {
-        echo '<style id="tailpress-css">';
-        readfile($css_file);
+    $file = get_template_directory() . '/' . $path;
+    $version = filemtime($file);
+    $url = add_query_arg('ver', $version, get_template_directory_uri() . '/' . $path);
+    printf('<link rel="stylesheet" id="%s" href="%s">', esc_attr($id), esc_url($url));
+}
+
+/**
+ * Inline the compiled first-paint CSS before the shared stylesheet.
+ */
+function tailpress_print_css(): void
+{
+    $critical_file = get_template_directory() . '/css/critical.css';
+    if (is_readable($critical_file)) {
+        echo '<style id="tailpress-critical-css">';
+        readfile($critical_file);
         echo '</style>';
     }
+
+    gdaily_print_theme_stylesheet('css/app.css', 'tailpress-css');
 }
-add_action('wp_head', 'tailpress_inline_css', 1);
+add_action('wp_head', 'tailpress_print_css', 1);
 
 /**
  * Get asset path.

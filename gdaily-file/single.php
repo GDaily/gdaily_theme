@@ -6,7 +6,7 @@ defined('ABSPATH') || exit;
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php wp_head(); ?>
-    <style id="gdaily-file-template-css"><?php readfile(__DIR__ . '/download-design.css'); ?></style>
+    <?php gdaily_print_theme_stylesheet('gdaily-file/download-design.css', 'gdaily-file-template-css'); ?>
 </head>
 <body class="file-library" data-file-template="single">
 <a class="file-skip" href="#file-content">跳至內容</a>

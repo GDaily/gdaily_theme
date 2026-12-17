@@ -15,6 +15,14 @@ add_action('wp_enqueue_scripts', static function (): void {
         wp_enqueue_script('comment-reply');
     }
 
+    wp_enqueue_script(
+        'gdaily-comment-login-menu',
+        get_theme_file_uri('plugins/gdaily-comments/assets/login-menu.js'),
+        [],
+        (string) filemtime(__DIR__ . '/assets/login-menu.js'),
+        true
+    );
+
     wp_enqueue_style(
         'gdaily-comments',
         get_theme_file_uri('plugins/gdaily-comments/assets/comments.css'),

@@ -493,3 +493,24 @@
 .gdaily-telegram-choice[open] .gdaily-choice-arrow {
     transform: rotate(180deg);
 }
+
+.gdaily-telegram-choice {
+    position: relative;
+    align-self: flex-start;
+}
+.gdaily-telegram-options {
+    position: absolute;
+    z-index: 30;
+    inset-inline: 0;
+    top: calc(100% + .5rem);
+    display: grid;
+    gap: .35rem;
+    padding: .5rem;
+    border: 1px solid #dcecf4;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 8px 24px #0f172a1a;
+}
+.gdaily-telegram-choice:not([open]) .gdaily-telegram-options {
+    display: none;
+}

@@ -7,10 +7,6 @@ function add_resource_preloads()
 {
 
 
-    // 預載入關鍵 JavaScript
-    $app_js_time = filemtime(get_template_directory() . '/js/app.js');
-    echo '<link rel="modulepreload" href="' . tailpress_asset('js/app.js') . '">';
-
     // DNS 預解析常用外部域名
     echo '<link rel="dns-prefetch" href="//www.google-analytics.com">';
     echo '<link rel="dns-prefetch" href="//googletagmanager.com">';

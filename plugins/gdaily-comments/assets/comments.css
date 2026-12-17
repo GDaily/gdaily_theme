@@ -1,0 +1,450 @@
+.gdaily-comments {
+    --comment-border: #dbe3ee;
+    --comment-muted: #475569;
+    --comment-accent: #075985;
+    --comment-surface: #f8fafc;
+    box-sizing: border-box;
+    width: 100%;
+    margin: clamp(2rem, 6vw, 4rem) auto;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.gdaily-comments .comments-title,
+.gdaily-comments .comment-reply-title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.gdaily-comments .comment-list,
+.gdaily-comments .children {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gdaily-comments .comment-list > li {
+    padding-block: .75rem;
+    border-block-end: 1px solid var(--comment-border);
+}
+
+.gdaily-comments .children {
+    margin-inline-start: .25rem;
+    padding-inline-start: clamp(.45rem, 2vw, 1.15rem);
+    border-inline-start: 2px solid var(--comment-border);
+}
+
+.gdaily-comment-body {
+    padding: .8rem 0;
+    overflow-wrap: anywhere;
+}
+
+.gdaily-comment-body header,
+.gdaily-comment-login,
+.gdaily-comments .comment-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+}
+
+.gdaily-comment-body .avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--comment-surface);
+}
+
+.gdaily-comment-body time,
+.gdaily-comments .comment-notes,
+.gdaily-comments .logged-in-as {
+    color: var(--comment-muted);
+    font-size: .875rem;
+}
+
+.gdaily-comment-text {
+    margin: .65rem 0;
+}
+
+.gdaily-comment-text p + p {
+    margin-block-start: .55em;
+}
+
+.gdaily-comments a {
+    color: var(--comment-accent);
+    text-underline-offset: .18em;
+}
+
+.gdaily-comment-text a,
+.gdaily-comments .logged-in-as a,
+.gdaily-comments .must-log-in a {
+    text-decoration: underline;
+}
+
+.gdaily-comments .comment-reply-link,
+.gdaily-comment-login a {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--comment-border);
+    border-radius: .55rem;
+    background: #fff;
+    padding: .35rem .7rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.gdaily-comments .comment-reply-link:hover,
+.gdaily-comment-login a:hover {
+    background: #eaf4fc;
+    border-color: #9bc2db;
+}
+
+.gdaily-comments .comment-navigation {
+    justify-content: space-between;
+    margin-block: 1rem;
+}
+
+.gdaily-comment-login {
+    margin-block: 1.25rem .75rem;
+}
+
+.gdaily-comments .comment-respond {
+    margin-block-start: .75rem;
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    border: 1px solid var(--comment-border);
+    border-radius: .9rem;
+    background: var(--comment-surface);
+}
+
+.gdaily-comments #cancel-comment-reply-link {
+    margin-inline-start: .75rem;
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+.gdaily-comments .comment-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .9rem 1rem;
+}
+
+.gdaily-comments .comment-form > p {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.gdaily-comments .comment-form > .comment-form-author,
+.gdaily-comments .comment-form > .comment-form-email {
+    grid-column: span 1;
+}
+
+.gdaily-comments .comment-form label {
+    display: block;
+    margin-block-end: .3rem;
+    font-weight: 600;
+}
+
+.gdaily-comments .comment-form :is(input[type="text"], input[type="email"], input[type="url"], textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .65rem .75rem;
+    border: 1px solid #bfcddd;
+    border-radius: .5rem;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.gdaily-comments .comment-form textarea {
+    display: block;
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.gdaily-comments .comment-form-cookies-consent {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    font-size: .875rem;
+}
+
+.gdaily-comments .comment-form-cookies-consent label {
+    margin: 0;
+    font-weight: 400;
+}
+
+.gdaily-comments .form-submit input[type="submit"] {
+    border: 1px solid var(--comment-accent);
+    border-radius: .55rem;
+    background: var(--comment-accent);
+    padding: .65rem 1rem;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.gdaily-comments .form-submit input[type="submit"]:hover {
+    background: #0c4a6e;
+}
+
+.gdaily-comments :is(a, input, textarea):focus-visible {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .gdaily-comments .comment-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Layout based on the supplied comment-section design. */
+.gdaily-comments {
+    --comment-accent: #03658d;
+    --comment-border: #dcecf4;
+    max-width: 56rem;
+    font-size: 15px;
+}
+.gdaily-comments-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    background: #e8f7fd;
+    color: var(--comment-accent);
+    margin-bottom: 1.5rem;
+}
+.gdaily-comments .gdaily-comments-heading .comments-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.gdaily-comments .comment-list > li {
+    background: #f8fafc;
+    border: 0;
+    border-radius: 1.5rem;
+    padding: 1.25rem .75rem;
+    margin-bottom: 1.5rem;
+}
+.gdaily-comments .children {
+    border: 0;
+    margin: 1.75rem 0 0;
+    padding-inline-start: clamp(.6rem, 3vw, 2rem);
+}
+.gdaily-comments .children > li + li {
+    margin-top: 1.75rem;
+}
+.gdaily-comment-body {
+    padding: 0;
+}
+.gdaily-comment-body header {
+    flex-wrap: nowrap;
+    gap: .75rem;
+}
+.gdaily-comment-author {
+    min-width: 0;
+    flex: 1;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+.gdaily-comment-author > a {
+    display: block;
+}
+.gdaily-comment-author time {
+    color: #64748b;
+    font-size: .75rem;
+}
+.gdaily-comment-body .avatar {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+.gdaily-author-badge {
+    display: inline-block;
+    margin-inline-start: .4rem;
+    padding: .1rem .45rem;
+    border-radius: 999px;
+    background: #dff3fc;
+    color: #03658d;
+    font-size: .65rem;
+}
+.gdaily-comments .comment-reply-link {
+    flex-shrink: 0;
+    border: 0;
+    padding: .3rem;
+    background: transparent;
+    font-size: .75rem;
+}
+.gdaily-comment-text {
+    margin-top: .75rem;
+    line-height: 1.85;
+}
+.gdaily-comments .comment-respond {
+    border: 0;
+    border-radius: 1.5rem;
+    margin-top: 2rem;
+}
+.gdaily-comments .comment-form > .gdaily-comment-login {
+    grid-column: 1 / -1;
+}
+.gdaily-comment-login {
+    border: 1px solid #edf2f7;
+    border-radius: 1rem;
+    background: white;
+    padding: 1rem;
+    margin: 0;
+}
+.gdaily-comment-login p {
+    flex-basis: 100%;
+    font-size: .875rem;
+    font-weight: 500;
+}
+.gdaily-comment-login a {
+    flex: 1 1 12rem;
+    justify-content: center;
+    padding: .65rem 1rem;
+    border-radius: 999px;
+    background: #e8f7fd;
+}
+.gdaily-comments .comment-form :is(input[type="text"], input[type="email"], input[type="url"]) {
+    border-radius: 999px;
+}
+.gdaily-comments .comment-form textarea {
+    border-radius: 1rem;
+}
+.gdaily-comments .form-submit input[type="submit"] {
+    background: #bce8fa;
+    color: #075575;
+    border-color: #a1dcf4;
+    border-radius: 999px;
+    padding: .65rem 1.5rem;
+    box-shadow: 0 2px 6px #bae6fd66;
+}
+.gdaily-comments .form-submit input[type="submit"]:hover {
+    background: #9bdcf6;
+}
+
+.gdaily-comments .gdaily-comments-heading .comments-title {
+    background: transparent !important;
+    color: #03658d !important;
+    padding: 0;
+    border: 0;
+}
+.gdaily-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #dff3fc;
+    color: #03658d;
+    font-weight: 600;
+    font-size: 1rem;
+}
+.gdaily-comment-body .gdaily-avatar .avatar {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+}
+
+
+.gdaily-comments .comment-respond > .gdaily-comments-heading {
+    margin: 0 0 1.25rem;
+    flex-wrap: wrap;
+}
+.gdaily-comments .gdaily-comments-heading .comment-reply-title {
+    margin: 0;
+    font-size: 1rem;
+}
+.gdaily-comment-count {
+    font-weight: 500;
+}
+
+.gdaily-comments > .comment-respond {
+    margin: 0 0 2rem;
+}
+.gdaily-comments .comment-reply-title,
+.gdaily-comments .comments-title {
+    background-color: transparent !important;
+    color: #03658d !important;
+}
+.gdaily-comments .required {
+    color: #03658d;
+}
+.gdaily-comments .comment-form input[type="checkbox"] {
+    accent-color: #7dd3fc;
+}
+.gdaily-comments .comment-form :is(input, textarea):focus {
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 3px #e0f2fe;
+}
+
+/* Keep the title, sign-in controls and form on one continuous surface. */
+.gdaily-comments .comment-respond {
+    background: #f8fafc;
+    border: 0;
+    box-shadow: none;
+}
+.gdaily-comments .comment-respond > .gdaily-comments-heading {
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+.gdaily-comments .gdaily-comment-login {
+    padding: .25rem 0 .75rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+.gdaily-comments .gdaily-comment-login a {
+    gap: .65rem;
+    border-color: transparent;
+    background: #e8f7fd;
+}
+.gdaily-comment-login svg {
+    flex: 0 0 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.gdaily-comments .comment-form :is(input[type="text"], input[type="email"], input[type="url"], textarea) {
+    border-color: transparent;
+    box-shadow: 0 1px 0 #e2e8f0;
+}
+
+.gdaily-comments .comment-form > .comment-form-cookies-consent {
+    grid-column: 1;
+    align-self: center;
+    min-width: 0;
+}
+.gdaily-comments .comment-form > .form-submit {
+    grid-column: 2;
+    justify-self: end;
+    align-self: center;
+}
+.gdaily-comments .comment-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+.gdaily-comments .comment-form > .comment-form-author,
+.gdaily-comments .comment-form > .comment-form-email {
+    grid-column: 1 / -1;
+}
+@media (min-width: 601px) {
+    .gdaily-comments .comment-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gdaily-comments .comment-form > .comment-form-author {
+        grid-column: 1;
+    }
+    .gdaily-comments .comment-form > .comment-form-email {
+        grid-column: 2;
+    }
+}

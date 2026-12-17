@@ -4,3 +4,5 @@
 vendor/
 node_modules/
 /deploy_info.json
+.env
+.env.*

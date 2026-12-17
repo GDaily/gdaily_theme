@@ -7,30 +7,43 @@
 if ( post_password_required() ) {
 	return;
 }
+$gdaily_native_comments = function_exists('GDaily\Comments\render_comment');
 ?>
 
-<div id="comments" class="comments-area my-8">
+<div id="comments" class="comments-area my-8<?php echo $gdaily_native_comments ? ' gdaily-comments' : ''; ?>">
+
+	<?php
+	if ($gdaily_native_comments) {
+		comment_form([
+			'title_reply' => '',
+			'title_reply_to' => '回覆 %s',
+			'cancel_reply_link' => '取消回覆',
+			'label_submit' => '送出留言',
+		]);
+	} else {
+		comment_form([
+			'class_submit'  => 'bg-primary text-white cursor-pointer rounded font-bold py-2 px-4',
+			'comment_field' => '<textarea id="comment" name="comment" class="bg-gray-200 w-full py-2 px-3" aria-required="true"></textarea>',
+		]);
+	}
+	?>
+
 
 	<?php if ( have_comments() ) : ?>
-		<h2 class="comments-title">
-			<?php
-				printf(
-					_nx( 'One comment', '%1$s comments', get_comments_number(), 'comments title', 'tailpress' ),
-					number_format_i18n( get_comments_number() ),
-					get_the_title()
-				);
-			?>
-		</h2>
+
 
 		<ol class="comment-list">
 			<?php
-				wp_list_comments(
-					array(
-						'style'       => 'ol',
-						'short_ping'  => true,
-						'avatar_size' => 56,
-					)
-				);
+				$args = [
+					'style'       => 'ol',
+					'short_ping'  => true,
+					'avatar_size' => 56,
+				];
+				if ($gdaily_native_comments) {
+					$args['format'] = 'html5';
+					$args['callback'] = 'GDaily\Comments\render_comment';
+				}
+				wp_list_comments($args);
 			?>
 		</ol>
 
@@ -62,13 +75,5 @@ if ( post_password_required() ) {
 		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'tailpress' ); ?></p>
 	<?php endif; ?>
 
-	<?php
-	comment_form(
-		array(
-			'class_submit'  => 'bg-primary text-white cursor-pointer rounded font-bold py-2 px-4',
-			'comment_field' => '<textarea id="comment" name="comment" class="bg-gray-200 w-full py-2 px-3" aria-required="true"></textarea>',
-		)
-	);
-	?>
 
 </div>

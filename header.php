@@ -208,28 +208,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <!-- 主導航鏈接 -->
                         <div>
                             <ul class="flex flex-col space-y-2 main-navigation-links">
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(551)); ?>"
                                         class="block px-3 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:bg-gray-100"
                                         <?php if (is_category(551)) echo 'aria-current="page"'; ?>>
                                         <?php echo esc_html(get_cat_name(551)); ?>
                                     </a>
                                 </li>
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(1768)); ?>"
                                         class="block px-3 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:bg-gray-100"
                                         <?php if (is_category(1768)) echo 'aria-current="page"'; ?>>
                                         <?php echo esc_html(get_cat_name(1768)); ?>
                                     </a>
                                 </li>
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(562)); ?>"
                                         class="block px-3 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:bg-gray-100"
                                         <?php if (is_category(562)) echo 'aria-current="page"'; ?>>
                                         <?php echo esc_html(get_cat_name(562)); ?>
                                     </a>
                                 </li>
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(1098)); ?>"
                                         class="block px-3 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:bg-gray-100"
                                         <?php if (is_category(1098)) echo 'aria-current="page"'; ?>>
@@ -291,31 +291,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <!-- 桌面端：原有的水平布局 -->
                     <div class="hidden lg:flex lg:items-center lg:justify-between lg:w-full">
                         <!-- 主导航链接 -->
-                        <div class="flex lg:flex-1" role="menubar"
-                            aria-label="<?php esc_attr_e('Main Navigation', 'textdomain'); ?>">
+                        <div class="flex lg:flex-1">
                             <ul class="flex space-x-6 main-navigation-links">
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(551)); ?>"
                                         class="px-2.5 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:shadow-sm hover:bg-white"
                                         <?php if (is_category(551)) echo 'aria-current="page"'; ?>>
                                         <?php echo esc_html(get_cat_name(551)); ?>
                                     </a>
                                 </li>
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(1768)); ?>"
                                         class="px-2.5 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:shadow-sm hover:bg-white"
                                         <?php if (is_category(1768)) echo 'aria-current="page"'; ?>>
                                         <?php echo esc_html(get_cat_name(1768)); ?>
                                     </a>
                                 </li>
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(562)); ?>"
                                         class="px-2.5 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:shadow-sm hover:bg-white"
                                         <?php if (is_category(562)) echo 'aria-current="page"'; ?>>
                                         <?php echo esc_html(get_cat_name(562)); ?>
                                     </a>
                                 </li>
-                                <li role="menuitem">
+                                <li>
                                     <a href="<?php echo esc_url(get_category_link(1098)); ?>"
                                         class="px-2.5 py-2 text-gray-700 transition-colors duration-300 transform rounded-lg hover:shadow-sm hover:bg-white"
                                         <?php if (is_category(1098)) echo 'aria-current="page"'; ?>>

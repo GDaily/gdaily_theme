@@ -57,7 +57,7 @@ article>,
     }
 
     a {
-      @apply font-bold no-underline text-sky-600;
+      @apply font-bold no-underline text-sky-700;
     }
   }
 
@@ -76,7 +76,7 @@ article>,
   ul,
   ol {
     a {
-      @apply font-extrabold no-underline text-sky-600;
+      @apply font-extrabold no-underline text-sky-700;
 
       &:hover {
         @apply no-underline;

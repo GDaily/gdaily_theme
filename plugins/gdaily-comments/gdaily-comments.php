@@ -16,14 +16,6 @@ add_action('wp_enqueue_scripts', static function (): void {
         wp_enqueue_script('comment-reply');
     }
 
-    wp_enqueue_script(
-        'gdaily-comment-login-menu',
-        get_theme_file_uri('plugins/gdaily-comments/assets/login-menu.js'),
-        [],
-        (string) filemtime(__DIR__ . '/assets/login-menu.js'),
-        true
-    );
-
     wp_enqueue_style(
         'gdaily-comments',
         get_theme_file_uri('plugins/gdaily-comments/assets/comments.css'),
@@ -89,6 +81,13 @@ add_action('comment_form_top', static function (): void {
             $logo = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.1 18.3 5.4 18.3 5.4c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>';
         }
         if ($provider === 'telegram' && (telegram_oidc_enabled() || qr_enabled())) {
+            $handle = 'gdaily-comment-login-menu';
+            if (!wp_script_is($handle, 'enqueued')) {
+                wp_register_script($handle, false, [], null, true);
+                wp_add_inline_script($handle, file_get_contents(__DIR__ . '/assets/login-menu.js'));
+                wp_enqueue_script($handle);
+            }
+
             $qr_url = add_query_arg([
                 'action' => telegram_oidc_enabled() ? 'gdaily_comment_login' : 'gdaily_telegram_qr',
                 'provider' => 'telegram',

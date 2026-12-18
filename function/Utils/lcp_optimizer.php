@@ -13,7 +13,6 @@ class LCP_Optimizer
     {
         add_filter('the_content', array($this, 'optimize_content_images'), 1);
         add_filter('post_thumbnail_html', array($this, 'optimize_featured_image'), 10, 5);
-        add_action('wp_head', array($this, 'preload_lcp_image'), 1);
         add_filter('wp_lazy_loading_enabled', array($this, 'custom_wp_lazy_loading_enabled'), 10, 3);
         add_filter('wp_get_attachment_image_attributes', array($this, 'add_fetchpriority_to_attachment_image'), 10, 3);
     }
@@ -136,22 +135,6 @@ class LCP_Optimizer
         }
 
         return $html;
-    }
-
-    /**
-     * 預載入 LCP 圖片
-     */
-    public function preload_lcp_image()
-    {
-        if (is_single()) {
-            $post_thumbnail_id = get_post_thumbnail_id();
-            if ($post_thumbnail_id) {
-                $image_src = wp_get_attachment_image_src($post_thumbnail_id, 'large');
-                if ($image_src) {
-                    echo '<link rel="preload" as="image" href="' . esc_url($image_src[0]) . '">';
-                }
-            }
-        }
     }
 
     /**

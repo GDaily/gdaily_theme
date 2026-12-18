@@ -9,7 +9,7 @@
             style="aspect-ratio: <?php echo esc_attr(($args['image_width'] ?? 1) / ($args['image_height'] ?? 1)); ?>;"
             <?php endif; ?>>
             <img src="<?php echo esc_url($args['thumbnail_url'] ?? ''); ?>"
-                alt="<?php echo esc_html(carbon_get_post_meta($args['post_id'], 'app_name')); ?>" loading="eager"
+                alt="<?php echo esc_html(carbon_get_post_meta($args['post_id'], 'app_name')); ?>" loading="eager" fetchpriority="high"
                 decoding="async" srcset="<?php echo esc_attr($args['thumbnail_app_url'] ?? ''); ?>"
                 class="h-auto max-h-full mx-auto rounded-xl"
                 <?php if (($args['image_width'] ?? false) && ($args['image_height'] ?? false)): ?>

@@ -6,7 +6,7 @@
         style="background-color: <?php echo esc_attr($args['final_light_color']); ?>;" <?php endif; ?>>
         <img src="<?php echo esc_url($args['thumbnail_url'] ?? ''); ?>"
             srcset="<?php echo esc_attr($args['imagePath'] ?? ''); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"
-            loading="eager" decoding="async" class="h-auto max-h-full mx-auto rounded-xl" itemprop="image"
+            loading="eager" fetchpriority="high" decoding="async" class="h-auto max-h-full mx-auto rounded-xl" itemprop="image"
             <?php if (($args['image_width'] ?? false) && ($args['image_height'] ?? false)): ?>
             width="<?php echo esc_attr($args['image_width']); ?>"
             height="<?php echo esc_attr($args['image_height']); ?>"

@@ -128,7 +128,12 @@ add_filter('the_content', static function ($content) {
 
 add_action('wp_head', static function (): void {
     if (!is_singular('post') || !gdaily_editorial_article(get_queried_object_id())) return;
-    gdaily_print_theme_stylesheet('css/editorial.css', 'gdaily-editorial-css');
+    $stylesheet = get_template_directory() . '/css/editorial.css';
+    if (is_readable($stylesheet)) {
+        echo '<style id="gdaily-editorial-css">';
+        readfile($stylesheet);
+        echo '</style>';
+    }
 }, 99);
 
 // No rewrite flush needed. Only explicitly classified news published in the last 48h.

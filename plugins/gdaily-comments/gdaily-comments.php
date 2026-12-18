@@ -32,6 +32,22 @@ add_action('wp_enqueue_scripts', static function (): void {
     );
 });
 
+add_filter('style_loader_tag', static function (string $html, string $handle): string {
+    if ($handle !== 'gdaily-comments') {
+        return $html;
+    }
+
+    $tag = new \WP_HTML_Tag_Processor($html);
+    if (!$tag->next_tag('LINK')) {
+        return $html;
+    }
+
+    $tag->set_attribute('media', 'print');
+    $tag->set_attribute('onload', "this.onload=null;this.media='all'");
+
+    return $tag->get_updated_html() . '<noscript>' . $html . '</noscript>';
+}, 10, 2);
+
 add_filter('comment_form_defaults', static function (array $defaults): array {
     $count = number_format_i18n(get_comments_number());
     $defaults['title_reply_before'] = '<div class="gdaily-comments-heading"><span class="gdaily-comment-count">'

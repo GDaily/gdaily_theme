@@ -100,7 +100,7 @@ if (have_posts()) :
 endif;
 ?>
 
-<style type="text/css">
+<style id="gdaily-article-colors" type="text/css">
     <?php if ($should_render_base_style && $should_render_light_style): ?>h2 {
         background-color: <?php echo esc_attr($post_data['final_light_color']);
                             ?> !important;

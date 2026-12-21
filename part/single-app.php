@@ -1,7 +1,7 @@
 <article class="mx-auto bg-opacity-20 " <?php if (!function_exists('gdaily_editorial_article') || !gdaily_editorial_article(get_the_ID())): ?>itemscope itemtype="https://schema.org/Article"<?php endif; ?> id="post-<?php the_ID(); ?>"
     <?php post_class(); ?>>
 
-    <figure class="py-3 pt-10 text-center md:py-10" <?php if ($args['should_render_light_style'] ?? false): ?>
+    <figure class="py-3 pt-10 text-center md:py-10" data-gdaily-color-light <?php if ($args['should_render_light_style'] ?? false): ?>
         style="background-color: <?php echo esc_attr($args['final_light_color']); ?>;" <?php endif; ?>>
 
         <div class="flex mx-auto w-[256px] h-[256px] overflow-hidden bg-white rounded-full"
@@ -18,7 +18,7 @@
                 style="transform: scale(<?php echo esc_attr($args['scale'] ?? 1); ?>); object-fit: contain;" itemprop="image">
         </div>
 
-        <figcaption class="py-5 mt-5 text-4xl font-extrabold text-center" itemprop="name"
+        <figcaption class="py-5 mt-5 text-4xl font-extrabold text-center" itemprop="name" data-gdaily-color-base
             <?php if ($args['should_render_base_style'] ?? false): ?>
             style="color: <?php echo esc_attr($args['final_base_color']); ?>;" <?php endif; ?>>
             <?php echo esc_html(carbon_get_post_meta($args['post_id'], 'app_name')); ?>

@@ -136,33 +136,79 @@ add_action('wp_head', static function (): void {
     }
 }, 99);
 
-// No rewrite flush needed. Only explicitly classified news published in the last 48h.
+// Keep the existing public address; only explicitly classified recent news is included.
+function gdaily_news_sitemap_posts(): array {
+    $posts = [];
+    $page = 1;
+    $now = time();
+    do {
+        $batch = get_posts([
+            'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 200,
+            'paged' => $page++, 'has_password' => false,
+            'orderby' => ['date' => 'DESC', 'ID' => 'DESC'],
+            'meta_query' => [['key' => '_gdaily_news', 'value' => '1']],
+            'date_query' => [['column' => 'post_date_gmt', 'after' => gmdate('Y-m-d H:i:s', $now - 48 * HOUR_IN_SECONDS), 'before' => gmdate('Y-m-d H:i:s', $now), 'inclusive' => true]],
+        ]);
+        foreach ($batch as $post) {
+            if (!gdaily_editorial_article($post->ID)) continue;
+            if (get_post_meta($post->ID, '_yoast_wpseo_meta-robots-noindex', true) === '1'
+                || in_array('noindex', (array) get_post_meta($post->ID, 'rank_math_robots', true), true)
+                || get_post_meta($post->ID, '_seopress_robots_index', true) === 'yes') continue;
+            if (!trim(wp_strip_all_tags(get_the_title($post), true))) continue;
+            $posts[] = $post;
+        }
+    } while (count($batch) === 200);
+    return $posts;
+}
+
+function gdaily_news_sitemap_xml(array $posts, int $page = 0): string {
+    $xml = static function ($value): string {
+        $value = html_entity_decode(wp_strip_all_tags((string) $value, true), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $value = wp_check_invalid_utf8($value, true);
+        $value = preg_replace('/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', $value);
+        return htmlspecialchars($value ?? '', ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    };
+    $header = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $pages = (int) ceil(count($posts) / 1000);
+    if (!$page && $pages > 1) {
+        $result = $header . '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+        for ($i = 1; $i <= $pages; $i++) {
+            $result .= '<sitemap><loc>' . $xml(home_url('/news-sitemap-' . $i . '.xml')) . '</loc></sitemap>';
+        }
+        return $result . '</sitemapindex>';
+    }
+    $lang = strtolower(str_replace('_', '-', get_bloginfo('language')));
+    $lang = str_starts_with($lang, 'zh') ? (preg_match('/(tw|hk|hant)/', $lang) ? 'zh-tw' : 'zh-cn') : explode('-', $lang)[0];
+    $name = trim((string) preg_replace('/\s*\([^)]*\)/u', '', get_bloginfo('name')));
+    $result = $header . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">';
+    foreach (array_slice($posts, $page ? ($page - 1) * 1000 : 0, 1000) as $post) {
+        $result .= '<url><loc>' . $xml(get_permalink($post)) . '</loc><news:news><news:publication><news:name>' . $xml($name) . '</news:name><news:language>' . $xml($lang) . '</news:language></news:publication><news:publication_date>' . $xml(get_post_time(DATE_W3C, true, $post)) . '</news:publication_date><news:title>' . $xml(get_the_title($post)) . '</news:title></news:news></url>';
+    }
+    return $result . '</urlset>';
+}
+
+// No rewrite flush needed; the root URL becomes an index only above 1,000 entries.
 add_action('template_redirect', static function (): void {
-    if (wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) !== wp_parse_url(home_url('/news-sitemap.xml'), PHP_URL_PATH)) return;
+    $path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    $root = wp_parse_url(home_url('/news-sitemap.xml'), PHP_URL_PATH);
+    $base = preg_quote(substr($root, 0, -strlen('news-sitemap.xml')), '~');
+    if (!preg_match('~^' . $base . 'news-sitemap(?:-([1-9][0-9]*))?\.xml$~D', (string) $path, $match)) return;
     if ((string) get_option('blog_public') !== '1') { status_header(404); exit; }
-    $posts = get_posts([
-        'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 1000,
-        'has_password' => false, 'orderby' => 'date', 'order' => 'DESC',
-        'meta_query' => [['key' => '_gdaily_news', 'value' => '1']],
-        'date_query' => [['column' => 'post_date_gmt', 'after' => gmdate('Y-m-d H:i:s', time() - 48 * HOUR_IN_SECONDS), 'before' => gmdate('Y-m-d H:i:s')]],
-    ]);
+    $posts = gdaily_news_sitemap_posts();
+    $page = isset($match[1]) ? (int) $match[1] : 0;
+    if ($page && ($page > (int) ceil(count($posts) / 1000) || count($posts) === 0)) { status_header(404); exit; }
     status_header(200);
     nocache_headers();
     header('Content-Type: application/xml; charset=UTF-8');
-    $xml = static fn($value) => htmlspecialchars((string) $value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
-    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">';
-    foreach ($posts as $post) {
-        if (!gdaily_editorial_article($post->ID)) continue;
-        if (get_post_meta($post->ID, '_yoast_wpseo_meta-robots-noindex', true) === '1'
-            || in_array('noindex', (array) get_post_meta($post->ID, 'rank_math_robots', true), true)
-            || get_post_meta($post->ID, '_seopress_robots_index', true) === 'yes') continue;
-        $lang = strtolower(str_replace('_', '-', get_bloginfo('language')));
-        $lang = str_starts_with($lang, 'zh') ? (preg_match('/(tw|hk|hant)/', $lang) ? 'zh-tw' : 'zh-cn') : explode('-', $lang)[0];
-        echo '<url><loc>' . $xml(get_permalink($post)) . '</loc><news:news><news:publication><news:name>' . $xml(get_bloginfo('name')) . '</news:name><news:language>' . $xml($lang) . '</news:language></news:publication><news:publication_date>' . $xml(get_post_time(DATE_W3C, true, $post)) . '</news:publication_date><news:title>' . $xml(get_the_title($post)) . '</news:title></news:news></url>';
-    }
-    echo '</urlset>';
+    echo gdaily_news_sitemap_xml($posts, $page);
     exit;
 }, 0);
+
+// A physical robots.txt takes precedence over this virtual WordPress output.
+add_filter('robots_txt', static function (string $output, $public): string {
+    if (!$public || stripos($output, home_url('/news-sitemap.xml')) !== false) return $output;
+    return rtrim($output) . "\nSitemap: " . home_url('/news-sitemap.xml') . "\n";
+}, 20, 2);
 
 // Integrate the active theme's graph instead of emitting a second Article.
 add_filter('gdaily_seo_graph', static function ($graph) {

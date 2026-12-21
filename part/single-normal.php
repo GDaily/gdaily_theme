@@ -2,7 +2,7 @@
 
     <!-- Article featured image with structured data -->
     <?php if (!empty($args['thumbnail_url'])): ?>
-    <figure class="px-3 py-10 md:px-auto" <?php if ($args['should_render_light_style'] ?? false): ?>
+    <figure class="px-3 py-10 md:px-auto" data-gdaily-color-light <?php if ($args['should_render_light_style'] ?? false): ?>
         style="background-color: <?php echo esc_attr($args['final_light_color']); ?>;" <?php endif; ?>>
         <img src="<?php echo esc_url($args['thumbnail_url'] ?? ''); ?>"
             srcset="<?php echo esc_attr($args['imagePath'] ?? ''); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"
@@ -16,7 +16,7 @@
     <?php endif; ?>
 
     <!-- Article headline with structured data -->
-    <h1 class="pt-5 pb-10 text-4xl font-extrabold text-center" itemprop="headline"
+    <h1 class="pt-5 pb-10 text-4xl font-extrabold text-center" itemprop="headline" data-gdaily-color-base data-gdaily-color-light
         <?php if (($args['should_render_base_style'] ?? false) && ($args['should_render_light_style'] ?? false)): ?>
         style="color: <?php echo esc_attr($args['final_base_color']); ?>; background-color: <?php echo esc_attr($args['final_light_color']); ?>;"
         <?php elseif ($args['should_render_base_style'] ?? false): ?>

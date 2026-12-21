@@ -95,6 +95,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 .menu-toggle {
                     margin-left: auto;
                 }
+                .mobile-menu.active {
+                    max-height: calc(100vh - 100px);
+                    max-height: calc(100dvh - 100px);
+                    overflow-y: auto;
+                    overscroll-behavior: contain;
+                }
             }
 
             /* 防止選單打開時頁面寬度變化 */
@@ -229,11 +235,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
                         <!-- 搜尋區塊 - 移動端直接顯示輸入框 -->
                         <div class="w-full">
-                            <div class="text-sm text-gray-600 mb-2 font-medium">搜尋</div>
+                            <label for="gdaily-mobile-search" class="block text-sm text-gray-600 mb-2 font-medium">搜尋</label>
                             <form role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>"
                                 class="mobile-search-form">
                                 <div class="relative">
-                                    <input type="search"
+                                    <input id="gdaily-mobile-search" type="search"
                                         class="w-full px-4 py-3 pr-12 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50"
                                         placeholder="搜尋文章和應用程式..." name="gs" autocomplete="off" />
                                     <button type="submit"
@@ -441,12 +447,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     }
                 });
 
-                // ESC鍵關閉搜尋表單
+                // ESC 關閉目前開啟的搜尋或手機選單，並將焦點交回按鈕。
                 document.addEventListener('keydown', function(event) {
                     if (event.key === 'Escape') {
                         const searchForm = document.querySelector('.search-form-container');
                         if (searchForm && searchForm.classList.contains('active')) {
                             toggleSearchForm();
+                            searchButton?.focus();
+                            return;
+                        }
+                        const mobileMenu = document.querySelector('.mobile-menu');
+                        if (mobileMenu && mobileMenu.classList.contains('active')) {
+                            toggleMobileMenu();
+                            menuButton?.focus();
                         }
                     }
                 });

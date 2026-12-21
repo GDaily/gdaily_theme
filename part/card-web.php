@@ -46,27 +46,28 @@
 
 
  <a href="<?php the_permalink(); ?>"
-     class="group block   mb-12 overflow-hidden shadow rounded-xl max-h-[400px] max-w-[400px] mx-auto relative"
+     class="group gdaily-card-web mb-12 overflow-hidden shadow rounded-xl max-w-[400px] mx-auto relative"
      <?php if ($should_render_light_style): ?>
      style="background-color: <?php echo esc_attr($final_light_color); ?>; background-opacity: 0.3;" <?php endif; ?>>
 
-     <div class=" m-3 overflow-hidden rounded-md" style="border-radius: 8px; aspect-ratio: 2 / 1;">
+     <div class="gdaily-card-web__media m-3 overflow-hidden rounded-md" style="border-radius: 8px; aspect-ratio: 2 / 1;">
 
-         <img onload=" this.classList.add('opacity-100','scale-100')"
-             class="object-cover w-full h-full opacity-0 scale-100 transition-all duration-300 ease-in-out group-hover:scale-110"
+         <img onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+             class="object-cover w-full h-full scale-100 transition-transform duration-300 ease-in-out group-hover:scale-110"
              width="400" height="200" decoding="async"<?php if ($home_position): ?> loading="<?php echo $home_position <= 3 ? 'eager' : 'lazy'; ?>"<?php if ($home_position === 1): ?> fetchpriority="high"<?php endif; ?><?php endif; ?>
              src="<?php echo esc_url($thumbnail_url); ?>"
              alt="<?php echo esc_attr(get_the_title() . ' - ' . $category_name); ?>">
+         <span class="gdaily-card-web__fallback" hidden>圖片暫時無法載入</span>
      </div>
 
 
-     <div class="h-20 px-6 pt-3 mt-6 mb-8 overflow-hidden">
-         <h2 class="font-semibold text-center text-gray-500 text-xxl">
+     <div class="px-6 pt-3 mt-6 mb-4">
+         <h2 class="gdaily-card-web__title font-semibold text-center text-gray-500 text-xxl">
              <?php the_title(); ?>
          </h2>
      </div>
 
-     <div class="flex items-center justify-center pb-5 mt-8 font-extrabold">
+     <div class="gdaily-card-web__meta flex items-center justify-center pb-5 font-extrabold">
          <div class="w-1/2 text-left">
 
              <span class="inline-block px-3 py-1 ml-4 rounded-xl" <?php if ($should_render_base_style): ?>

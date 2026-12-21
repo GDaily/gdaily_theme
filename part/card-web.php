@@ -49,7 +49,7 @@
      <?php if ($should_render_light_style): ?>
      style="background-color: <?php echo esc_attr($final_light_color); ?>; background-opacity: 0.3;" <?php endif; ?>>
 
-     <div class=" m-3 overflow-hidden rounded-md aspect-video" style="border-radius: 8px;">
+     <div class=" m-3 overflow-hidden rounded-md" style="border-radius: 8px; aspect-ratio: 2 / 1;">
 
          <img onload=" this.classList.add('opacity-100','scale-100')"
              class="object-cover w-full h-full opacity-0 scale-100 transition-all duration-300 ease-in-out group-hover:scale-110"

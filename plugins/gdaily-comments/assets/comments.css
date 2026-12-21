@@ -191,7 +191,7 @@
 }
 
 .gdaily-comments :is(a, input, textarea):focus-visible {
-    outline: 2px solid #0369a1;
+    outline: 2px solid #93c5dd;
     outline-offset: 2px;
 }
 
@@ -410,7 +410,7 @@
     border-color: transparent;
     background: #e8f7fd;
 }
-.gdaily-comment-login svg {
+.gdaily-comment-login .gdaily-login-icon {
     flex: 0 0 1.25rem;
     width: 1.25rem;
     height: 1.25rem;
@@ -418,6 +418,12 @@
 .gdaily-comments .comment-form :is(input[type="text"], input[type="email"], input[type="url"], textarea) {
     border-color: transparent;
     box-shadow: 0 1px 0 #e2e8f0;
+}
+.gdaily-comments .comment-form :is(input[type="text"], input[type="email"], input[type="url"], textarea):focus {
+    border-color: #bae6fd;
+    outline: 2px solid #bae6fd;
+    outline-offset: 1px;
+    box-shadow: 0 0 0 3px #e0f2fe;
 }
 
 .gdaily-comments .comment-form > .comment-form-cookies-consent {
@@ -475,7 +481,7 @@
     background: #d9f0fc;
 }
 .gdaily-telegram-choice > summary:focus-visible {
-    outline: 2px solid #0369a1;
+    outline: 2px solid #93c5dd;
     outline-offset: 2px;
 }
 .gdaily-telegram-options {

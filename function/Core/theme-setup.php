@@ -96,6 +96,7 @@ function tailpress_print_css(): void
     }
 
     gdaily_print_theme_stylesheet('css/app.css', 'tailpress-css');
+    gdaily_print_theme_stylesheet('css/icons.css', 'gdaily-icons-css');
 }
 add_action('wp_head', 'tailpress_print_css', 1);
 

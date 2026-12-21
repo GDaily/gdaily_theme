@@ -36,26 +36,6 @@ function add_cache_headers()
     }
 }
 
-// 預載入關鍵頁面
-function add_page_prefetch()
-{
-    if (is_home() || is_front_page()) {
-        // 預載入重要頁面
-        echo '<link rel="prefetch" href="' . get_permalink(get_option('page_for_posts')) . '">';
-
-        // 預載入最新文章
-        $recent_posts = get_posts(array(
-            'numberposts' => 3,
-            'post_status' => 'publish'
-        ));
-
-        foreach ($recent_posts as $post) {
-            echo '<link rel="prefetch" href="' . get_permalink($post->ID) . '">';
-        }
-    }
-}
-add_action('wp_head', 'add_page_prefetch', 10);
-
 // 減少 DOM 大小 - 移除不必要的元素
 function clean_wp_head()
 {

@@ -21,9 +21,7 @@
             type="submit"
             class="search-submit px-6 py-2 bg-blue-600 text-white rounded-r-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
             aria-label="<?php echo esc_attr_x('提交搜尋', 'submit button', 'textdomain'); ?>">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
+            <span class="gd-icon gd-icon-search w-5 h-5" aria-hidden="true"></span>
             <span class="sr-only"><?php echo _x('搜尋', 'submit button', 'textdomain'); ?></span>
         </button>
     </div>

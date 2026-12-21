@@ -6,7 +6,7 @@
 
 <?php do_action('tailpress_content_after'); ?>
 
-<footer id="colophon" class="py-12 bg-white site-footer" role="contentinfo">
+<footer id="colophon" class="py-12 <?php echo is_singular('post') ? 'bg-gray-50' : 'bg-white'; ?> site-footer" role="contentinfo">
     <?php do_action('tailpress_footer'); ?>
 
     <div class="container mx-auto text-center text-gray-500">

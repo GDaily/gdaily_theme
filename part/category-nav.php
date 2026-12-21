@@ -24,16 +24,11 @@ if ($is_parent) {
         echo '<ol class="flex items-center justify-center p-10 whitespace-nowrap">';
         echo '<li class="flex mx-3 my-2 bg-white shadow rounded-xl whitespace-nowrap">';
         echo '<a class="flex items-center justify-center px-3 py-2 text-sm font-bold text-gray-500 focus:outline-none " href="' . home_url() . '">';
-        echo '<svg class=" shrink-0  size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
-        echo '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>';
-        echo '<polyline points="9 22 9 12 15 12 15 22"></polyline>';
-        echo '</svg>';
+        echo '<span class="gd-icon gd-icon-home shrink-0  size-4" aria-hidden="true"></span>';
         echo '<span class="ml-2 hidden md:inline">Home</span></a>';
         echo '</li>';
 
-        echo '<svg class="md:mx-2 text-gray-400 shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
-        echo '<path d="m9 18 6-6-6-6"></path>';
-        echo '</svg>';
+        echo '<span class="gd-icon gd-icon-chevron-right md:mx-2 text-gray-400 shrink-0 size-4" aria-hidden="true"></span>';
 
         // 下拉選單作為麵包屑的一部分
         echo '<li class="flex mx-3 my-2 bg-white shadow rounded-xl whitespace-nowrap">';
@@ -42,9 +37,7 @@ if ($is_parent) {
         // 自定義下拉按鈕 (顯示當前分類名稱)
         echo '<button type="button" class="px-5 py-2 text-sm font-bold text-gray-500 focus:outline-none flex items-center" onclick="toggleDropdown()">';
         echo '<span id="selected-text">' . esc_html($current_category->name) . '</span>';
-        echo '<svg class="w-4 h-4 text-gray-500 transition-transform duration-200 ml-2 flex-shrink-0" id="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">';
-        echo '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"></path>';
-        echo '</svg>';
+        echo '<span class="gd-icon gd-icon-chevron-down w-4 h-4 text-gray-500 transition-transform duration-200 ml-2 flex-shrink-0" id="dropdown-arrow" aria-hidden="true"></span>';
         echo '</button>';
 
         // 自定義下拉選項 (獨立寬度)
@@ -90,16 +83,11 @@ if ($is_parent) {
     echo '<ol class="flex items-center justify-center p-10 whitespace-nowrap">';
     echo '<li class="flex mx-3 my-2 bg-white shadow rounded-xl whitespace-nowrap">';
     echo '<a class="flex items-center justify-center px-3 py-2 text-sm font-bold text-gray-500 focus:outline-none " href="' . home_url() . '">';
-    echo '<svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
-    echo '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>';
-    echo '<polyline points="9 22 9 12 15 12 15 22"></polyline>';
-    echo '</svg>';
+    echo '<span class="gd-icon gd-icon-home shrink-0 size-4" aria-hidden="true"></span>';
     echo '<span class="ml-2 hidden md:inline">Home</span></a>';
     echo '</li>';
 
-    echo '<svg class="md:mx-2 text-gray-400 shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
-    echo '<path d="m9 18 6-6-6-6"></path>';
-    echo '</svg>';
+    echo '<span class="gd-icon gd-icon-chevron-right md:mx-2 text-gray-400 shrink-0 size-4" aria-hidden="true"></span>';
 
     // 檢查是否是分類或單篇文章
     if (is_category() || is_single()) {
@@ -118,9 +106,7 @@ if ($is_parent) {
                 echo esc_html($parent_category->name);
                 echo '</a>';
                 echo '</li>';
-                echo '<svg class=" md:mx-2 text-gray-400 shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
-                echo '<path d="m9 18 6-6-6-6"></path>';
-                echo '</svg>';
+                echo '<span class="gd-icon gd-icon-chevron-right md:mx-2 text-gray-400 shrink-0 size-4" aria-hidden="true"></span>';
             }
 
             // 當前分類

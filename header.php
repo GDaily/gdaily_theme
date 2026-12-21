@@ -8,12 +8,6 @@
     <link rel="profile" href="http://gmpg.org/xfn/11">
     <link rel="pingback" href="<?php bloginfo('pingback_url'); ?>">
 
-    <?php if (is_front_page()) { ?>
-        <!-- 預加載首頁背景圖片以提升載入速度 -->
-        <link rel="preload" as="image" href="<?php echo get_template_directory_uri(); ?>/source/img/beams.webp"
-            fetchpriority="high">
-    <?php } ?>
-
     <?php wp_head(); ?>
 
 
@@ -187,14 +181,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                             class="text-gray-500 menu-toggle hover:text-gray-600 focus:outline-none focus:text-gray-600"
                             type="button" aria-expanded="false" aria-controls="primary-menu"
                             aria-label="<?php esc_attr_e('Toggle navigation menu', 'textdomain'); ?>">
-                            <svg class="w-6 h-6 hamburger-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
-                            </svg>
-                            <svg class="w-6 h-6 close-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
+                            <span class="gd-icon gd-icon-menu w-6 h-6 hamburger-icon" aria-hidden="true"></span>
+                            <span class="gd-icon gd-icon-close w-6 h-6 close-icon" aria-hidden="true"></span>
                         </button>
                     </div>
                 </div>
@@ -251,10 +239,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                     <button type="submit"
                                         class="absolute inset-y-0 right-0 flex items-center px-4 text-gray-500 hover:text-blue-600 transition-colors"
                                         aria-label="搜尋">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                        </svg>
+                                        <span class="gd-icon gd-icon-search w-5 h-5" aria-hidden="true"></span>
                                     </button>
                                 </div>
                             </form>
@@ -267,21 +252,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                 <a href="https://www.facebook.com/GDaily.org/" target="_blank" rel="noopener noreferrer"
                                     class="flex items-center px-3 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors"
                                     aria-label="Facebook">
-                                    <svg xmlns="http://www.w3.org/2000/svg" height="18" width="18" viewBox="0 0 512 512"
-                                        class="mr-2">
-                                        <path fill="currentColor"
-                                            d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z" />
-                                    </svg>
+                                    <span class="gd-icon gd-icon-facebook mr-2" style="width:18px;height:18px;" aria-hidden="true"></span>
                                     <span class="text-sm">Facebook</span>
                                 </a>
                                 <a href="https://t.me/gdaily_org" target="_blank" rel="noopener noreferrer"
                                     class="flex items-center px-3 py-2 bg-sky-50 text-sky-600 rounded-lg hover:bg-sky-100 transition-colors"
                                     aria-label="Telegram">
-                                    <svg xmlns="http://www.w3.org/2000/svg" height="18" width="17" viewBox="0 0 496 512"
-                                        class="mr-2">
-                                        <path fill="currentColor"
-                                            d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z" />
-                                    </svg>
+                                    <span class="gd-icon gd-icon-telegram mr-2" style="width:17px;height:18px;" aria-hidden="true"></span>
                                     <span class="text-sm">Telegram</span>
                                 </a>
                             </div>
@@ -332,21 +309,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                 <a href="https://www.facebook.com/GDaily.org/" target="_blank" rel="noopener noreferrer"
                                     aria-label="<?php esc_attr_e('Visit our Facebook page', 'textdomain'); ?>">
                                     <span class="flex items-center pl-3">
-                                        <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20"
-                                            viewBox="0 0 512 512">
-                                            <path fill="#74C0FC"
-                                                d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5V334.2H141.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287V510.1C413.8 494.8 512 386.9 512 256h0z" />
-                                        </svg>
+                                        <span class="gd-icon gd-icon-facebook" style="width:20px;height:20px;color:#74C0FC;" aria-hidden="true"></span>
                                     </span>
                                 </a>
                                 <a href="https://t.me/gdaily_org" target="_blank" rel="noopener noreferrer"
                                     aria-label="<?php esc_attr_e('Visit our Telegram channel', 'textdomain'); ?>">
                                     <span class="flex items-center pl-3">
-                                        <svg xmlns="http://www.w3.org/2000/svg" height="20" width="19.375"
-                                            viewBox="0 0 496 512">
-                                            <path fill="#9ee2ff"
-                                                d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z" />
-                                        </svg>
+                                        <span class="gd-icon gd-icon-telegram" style="width:19.375px;height:20px;color:#9ee2ff;" aria-hidden="true"></span>
                                     </span>
                                 </a>
                             </div>
@@ -359,10 +328,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                     class="search-toggle p-2 text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded-lg transition-colors duration-200"
                                     aria-label="<?php esc_attr_e('Toggle search', 'textdomain'); ?>"
                                     aria-expanded="false" aria-controls="search-form">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                    </svg>
+                                    <span class="gd-icon gd-icon-search w-5 h-5" aria-hidden="true"></span>
                                 </button>
 
                                 <!-- 桌面端搜尋表單 -->
@@ -381,12 +347,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                             <button type="submit"
                                                 class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-400 hover:text-gray-600"
                                                 aria-label="<?php esc_attr_e('Submit search', 'textdomain'); ?>">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2"
-                                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                                </svg>
+                                                <span class="gd-icon gd-icon-search w-4 h-4" aria-hidden="true"></span>
                                             </button>
                                         </div>
                                     </form>

@@ -75,10 +75,10 @@ add_action('comment_form_top', static function (): void {
             'post_id' => get_queried_object_id(),
         ], admin_url('admin-post.php'));
         $logo = $provider === 'google'
-            ? '<svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#4285F4" d="M43.6 20.5H24v8h11.2C33.8 33.2 29.5 36 24 36a12 12 0 1 1 8.5-20.5l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.5Z"/><path fill="#34A853" d="m6.3 33.1 6.5-5A12 12 0 0 0 24 36c3 0 5.6-.9 7.6-2.5l6.2 5.1A20 20 0 0 1 6.3 33.1Z"/><path fill="#FBBC05" d="m6.3 14.9 6.5 5a12 12 0 0 0 0 8.2l-6.5 5a20 20 0 0 1 0-18.2Z"/><path fill="#EA4335" d="m6.3 14.9 6.5 5A12 12 0 0 1 24 12c3.3 0 6.3 1.3 8.5 3.5l5.7-5.7A20 20 0 0 0 6.3 14.9Z"/></svg>'
-            : '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#2AABEE"/><path fill="#fff" d="m18.5 6.2-2.4 11.3c-.2.8-.7 1-1.3.6l-3.7-2.7-1.8 1.7c-.2.2-.4.4-.7.4l.3-3.8 6.9-6.2c.3-.3-.1-.5-.5-.2l-8.5 5.4-3.6-1.1c-.8-.2-.8-.8.2-1.2l13.9-5.3c.6-.2 1.2.2 1 .9Z"/></svg>';
+            ? '<img class="gdaily-login-icon" src="' . esc_url(get_theme_file_uri("plugins/gdaily-comments/assets/google-4aff81994f.svg")) . '" alt="" aria-hidden="true" width="20" height="20">'
+            : '<img class="gdaily-login-icon" src="' . esc_url(get_theme_file_uri("plugins/gdaily-comments/assets/telegram-e09c9405c8.svg")) . '" alt="" aria-hidden="true" width="20" height="20">';
         if ($provider === 'github') {
-            $logo = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 5.1 18.3 5.4 18.3 5.4c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.4c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>';
+            $logo = '<span class="gd-icon gd-icon-github gdaily-login-icon" aria-hidden="true"></span>';
         }
         if ($provider === 'telegram' && (telegram_oidc_enabled() || qr_enabled())) {
             $handle = 'gdaily-comment-login-menu';

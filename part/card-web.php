@@ -9,6 +9,7 @@
 
     /*  獲取縮圖 ID */
     $thumbnail_url = wp_get_attachment_image_src($thumbnail_id, array(400, 200, true))[0];
+    $home_position = is_array($args ?? null) ? (int) ($args['home_position'] ?? 0) : 0;
 
 
 
@@ -53,6 +54,7 @@
 
          <img onload=" this.classList.add('opacity-100','scale-100')"
              class="object-cover w-full h-full opacity-0 scale-100 transition-all duration-300 ease-in-out group-hover:scale-110"
+             width="400" height="200" decoding="async"<?php if ($home_position): ?> loading="<?php echo $home_position <= 3 ? 'eager' : 'lazy'; ?>"<?php if ($home_position === 1): ?> fetchpriority="high"<?php endif; ?><?php endif; ?>
              src="<?php echo esc_url($thumbnail_url); ?>"
              alt="<?php echo esc_attr(get_the_title() . ' - ' . $category_name); ?>">
      </div>
@@ -69,11 +71,7 @@
 
              <span class="inline-block px-3 py-1 ml-4 rounded-xl" <?php if ($should_render_base_style): ?>
                  style="color: <?php echo esc_attr($final_base_color); ?>;" <?php endif; ?>>
-                 <svg class="inline w-4 h-4 " fill="currentColor" viewBox="0 0 20 20">
-                     <path fill-rule="evenodd"
-                         d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z"
-                         clip-rule="evenodd"></path>
-                 </svg>
+                 <span class="gd-icon gd-icon-tag inline w-4 h-4" aria-hidden="true"></span>
 
 
                  <?php echo esc_html($category_name ?: '未分類'); ?>

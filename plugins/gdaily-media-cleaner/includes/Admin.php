@@ -23,7 +23,9 @@ final class Admin {
         $relative = substr(wp_normalize_path(self::$directory), strlen(wp_normalize_path(WP_CONTENT_DIR)));
         $base = content_url($relative . '/assets/');
         wp_enqueue_style('gdaily-media-cleaner', $base . 'admin.css', [], (string) filemtime(self::$directory . '/assets/admin.css'));
-        wp_enqueue_script('gdaily-media-cleaner', $base . 'admin.js', [], (string) filemtime(self::$directory . '/assets/admin.js'), true);
+        require_once dirname(__DIR__, 2) . '/shared/AdminDialog.php';
+        \GDaily\Shared\AdminDialog::enqueue();
+        wp_enqueue_script('gdaily-media-cleaner', $base . 'admin.js', ['gdaily-admin-dialog'], (string) filemtime(self::$directory . '/assets/admin.js'), true);
         wp_localize_script('gdaily-media-cleaner', 'GDailyMediaCleaner', ['url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('gdaily_media_cleaner'), 'token' => Scan::latest()]);
     }
     public static function page(): void {

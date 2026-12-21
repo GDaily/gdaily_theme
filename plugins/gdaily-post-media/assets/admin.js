@@ -64,11 +64,19 @@
                 preview.height = 44;
                 preview.alt = '';
                 preview.loading = 'lazy';
-                preview.style.cssText = 'object-fit:contain;vertical-align:middle;margin:0 8px';
                 label.append(preview);
             }
             const description = [row.width ? row.width + ' px' : '', row.featured ? '特色圖片' : '', row.available ? '' : '無法處理'].filter(Boolean);
-            label.append(` ${row.title} (#${row.id}) ${description.join(' · ')}`);
+            const text = document.createElement('span');
+            text.className = 'gdaily-pm-item-text';
+            const name = document.createElement('span');
+            name.className = 'gdaily-pm-item-name';
+            name.textContent = row.title;
+            const meta = document.createElement('span');
+            meta.className = 'gdaily-pm-item-meta';
+            meta.textContent = [`#${row.id}`, ...description].join(' · ');
+            text.append(name, meta);
+            label.append(text);
             item.append(label);
             el('list').append(item);
         }
@@ -100,7 +108,7 @@
             el('quality').value = result.settings.quality;
             render(result.rows);
             loaded = true;
-            status(result.rows.length ? '' : '這篇文章沒有可列出的關聯圖片。');
+            status(result.rows.length ? '' : '這篇文章沒有原始寬度大於 800 px 的可列出圖片。');
         } catch (error) {
             status(error.message);
         } finally {
@@ -113,6 +121,20 @@
             !el('width').value || !el('quality').value) return;
         await request('settings', settings());
     }
+    // A modal's backdrop dispatches pointer events to the dialog itself.
+    // Require both press and release outside to avoid closing after a drag.
+    const outsideDialog = (event) => {
+        const rect = dialog.getBoundingClientRect();
+        return event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom);
+    };
+    let pressedBackdrop = false;
+    dialog.addEventListener('pointerdown', (event) => { pressedBackdrop = outsideDialog(event); });
+    dialog.addEventListener('pointercancel', () => { pressedBackdrop = false; });
+    dialog.addEventListener('click', (event) => {
+        const shouldClose = pressedBackdrop && outsideDialog(event);
+        pressedBackdrop = false;
+        if (shouldClose && !busy) el('close').click();
+    });
     dialog.addEventListener('cancel', (event) => {
         event.preventDefault();
         if (!busy) el('close').click();
@@ -148,9 +170,20 @@
             status('請先儲存目前的文章變更，再刪除原圖。');
             return;
         }
-        if (busy || !cleanup.length || !window.confirm(`要檢查並永久刪除這 ${cleanup.length} 張已替換的原圖嗎？會一併刪除原附件與縮圖。本文章的舊修訂可能無法再顯示原圖。`)) return;
+        if (busy || !cleanup.length) return;
         busy = true;
         controls();
+        if (!await window.GDailyConfirm({title: '刪除已替換的原圖', message: `要檢查並永久刪除這 ${cleanup.length} 張已替換的原圖嗎？會一併刪除原附件與縮圖。本文章的舊修訂可能無法再顯示原圖。`, confirmLabel: '永久刪除', destructive: true})) {
+            busy = false;
+            controls();
+            return;
+        }
+        if (dirty()) {
+            status('請先儲存目前的文章變更，再刪除原圖。');
+            busy = false;
+            controls();
+            return;
+        }
         const messages = [];
         for (const replacement of [...cleanup]) {
             try {

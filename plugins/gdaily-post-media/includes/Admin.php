@@ -22,7 +22,11 @@ final class Admin {
         if ($hook !== 'post.php' || !$post || $post->post_type !== 'post' || !current_user_can('upload_files')) return;
         $file = dirname(__DIR__) . '/assets/admin.js';
         $url = get_theme_file_uri('/plugins/gdaily-post-media/assets/admin.js');
-        wp_enqueue_script('gdaily-post-media', $url, [], (string) filemtime($file), true);
+        $style = dirname(__DIR__) . '/assets/admin.css';
+        wp_enqueue_style('gdaily-post-media', get_theme_file_uri('/plugins/gdaily-post-media/assets/admin.css'), [], (string) filemtime($style));
+        require_once dirname(__DIR__, 2) . '/shared/AdminDialog.php';
+        \GDaily\Shared\AdminDialog::enqueue();
+        wp_enqueue_script('gdaily-post-media', $url, ['gdaily-admin-dialog'], (string) filemtime($file), true);
         wp_localize_script('gdaily-post-media', 'GDailyPostMedia', [
             'url' => admin_url('admin-ajax.php'),
             'post' => $post->ID,
@@ -33,23 +37,33 @@ final class Admin {
     public static function render(): void {
         ?>
         <button type="button" class="button" id="gdaily-pm-open">管理文章媒體</button>
-        <dialog id="gdaily-pm-dialog" aria-labelledby="gdaily-pm-title" style="width:min(650px, 85vw);max-height:85vh;border:1px solid #8c8f94;padding:24px">
-            <h2 id="gdaily-pm-title">管理文章媒體</h2>
-            <p>清單以已儲存的文章為準。處理後會新增圖片，並更新本文的圖片與特色圖片。</p>
-            <p>
-                <label for="gdaily-pm-width">指定寬度（px）</label>
-                <input id="gdaily-pm-width" type="number" min="1" max="10000" value="800" class="small-text">
-                <label><input id="gdaily-pm-webp" type="checkbox"> 轉成 WebP</label>
-                <label for="gdaily-pm-quality">WebP 品質</label>
-                <input id="gdaily-pm-quality" type="number" min="1" max="100" value="82" class="small-text">
-            </p>
-            <p><label><input id="gdaily-pm-all" type="checkbox"> 勾選全部可處理圖片</label></p>
-            <ul id="gdaily-pm-list"></ul>
-            <p id="gdaily-pm-status" role="status" aria-live="polite"></p>
-            <button type="button" class="button button-primary" id="gdaily-pm-apply" disabled>處理勾選圖片</button>
-            <button type="button" class="button" id="gdaily-pm-delete-old" hidden>刪除已替換的原圖</button>
-            <button type="button" class="button" id="gdaily-pm-close">關閉</button>
-            <button type="button" class="button" id="gdaily-pm-reload" hidden>重新載入文章</button>
+        <dialog id="gdaily-pm-dialog" aria-labelledby="gdaily-pm-title">
+            <header class="gdaily-pm-header">
+                <h2 id="gdaily-pm-title">管理文章媒體</h2>
+                <button type="button" id="gdaily-pm-close" class="gdaily-pm-close" aria-label="關閉管理文章媒體" title="關閉"><span aria-hidden="true">&times;</span></button>
+            </header>
+            <div class="gdaily-pm-body">
+                <p class="gdaily-pm-description">清單以已儲存的文章為準，只顯示原始寬度大於 800 px 的圖片。處理後會新增圖片，並更新本文的圖片與特色圖片。</p>
+                <div class="gdaily-pm-settings">
+                    <div class="gdaily-pm-field">
+                        <label for="gdaily-pm-width">指定寬度（px）</label>
+                        <input id="gdaily-pm-width" type="number" min="1" max="10000" value="800" class="small-text">
+                    </div>
+                    <div class="gdaily-pm-field">
+                        <label for="gdaily-pm-quality">WebP 品質</label>
+                        <input id="gdaily-pm-quality" type="number" min="1" max="100" value="82" class="small-text">
+                    </div>
+                    <label class="gdaily-pm-format"><input id="gdaily-pm-webp" type="checkbox"> 轉成 WebP</label>
+                </div>
+                <div class="gdaily-pm-list-heading"><strong>圖片清單</strong><label><input id="gdaily-pm-all" type="checkbox"> 勾選全部可處理圖片</label></div>
+                <ul id="gdaily-pm-list"></ul>
+                <p id="gdaily-pm-status" role="status" aria-live="polite"></p>
+            </div>
+            <footer class="gdaily-pm-footer">
+                <button type="button" class="button button-primary" id="gdaily-pm-apply" disabled>處理勾選圖片</button>
+                <button type="button" class="button" id="gdaily-pm-delete-old" hidden>刪除已替換的原圖</button>
+                <button type="button" class="button" id="gdaily-pm-reload" hidden>重新載入文章</button>
+            </footer>
         </dialog>
         <?php
     }
@@ -71,13 +85,14 @@ final class Admin {
                 $media = new Media($post);
                 $rows = [];
                 foreach ($media->ids as $attachment) {
-                    $image = wp_get_attachment_metadata($attachment);
+                    $width = self::originalWidth((int) $attachment);
+                    if ($width <= 800) continue;
                     $mime = get_post_mime_type($attachment);
                     $rows[] = [
                         'id' => $attachment,
                         'title' => get_the_title($attachment) ?: wp_basename((string) get_attached_file($attachment)),
                         'thumbnail' => wp_get_attachment_image_url($attachment, 'thumbnail'),
-                        'width' => $image['width'] ?? null,
+                        'width' => $width,
                         'mime' => $mime,
                         'featured' => (int) get_post_thumbnail_id($post) === $attachment,
                         'available' => current_user_can('edit_post', $attachment) && in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true),
@@ -93,6 +108,13 @@ final class Admin {
                 'message' => $error instanceof \RuntimeException ? $error->getMessage() : '圖片處理失敗，請檢查伺服器紀錄。',
             ], 400);
         }
+    }
+
+    private static function originalWidth(int $attachment): int {
+        $path = wp_get_original_image_path($attachment);
+        if (!$path || !is_file($path) || !is_readable($path)) return 0;
+        $image = @getimagesize($path);
+        return $image ? (int) $image[0] : 0;
     }
 
     private static function change_media(int $id, string $operation): array {

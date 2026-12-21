@@ -117,8 +117,12 @@
     }
     el('delete').addEventListener('click', async () => {
         const ids = selected();
-        if (busy || !ids.length || !window.confirm(`確定永久刪除這 ${ids.length} 個媒體？原始檔、各尺寸圖片與附件資料都會移除，無法還原。`)) return;
-        await deleteItems(ids);
+        if (busy || !ids.length) return;
+        busy = true; controls();
+        try {
+            if (!await window.GDailyConfirm({title: '永久刪除已勾選媒體', message: `確定永久刪除這 ${ids.length} 個媒體？原始檔、各尺寸圖片與附件資料都會移除，無法還原。`, confirmLabel: '永久刪除', destructive: true})) return;
+            await deleteItems(ids);
+        } finally { busy = false; controls(); }
     });
     el('delete-all').addEventListener('click', async () => {
         if (busy || !totalCandidates) return;
@@ -126,7 +130,7 @@
         try {
             const plan = await request('plan');
             if (!plan.count) { await listing(); return; }
-            if (!window.confirm(`確定永久刪除本次掃描的全部 ${plan.count} 個候選媒體？包含所有頁面，不受目前搜尋條件或勾選影響。每筆仍會重新檢查引用，已使用或受保護的媒體會略過。原始檔、各尺寸圖片與附件資料將永久刪除，無法還原。`)) return;
+            if (!await window.GDailyConfirm({title: '永久刪除全部掃描結果', message: `確定永久刪除本次掃描的全部 ${plan.count} 個候選媒體？包含所有頁面，不受目前搜尋條件或勾選影響。每筆仍會重新檢查引用，已使用或受保護的媒體會略過。原始檔、各尺寸圖片與附件資料將永久刪除，無法還原。`, confirmLabel: '永久刪除全部', destructive: true})) return;
             await deleteItems(plan.ids);
         } catch (error) { status(error.message); log(error.message); }
         finally { busy = false; controls(); }

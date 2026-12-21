@@ -3,6 +3,7 @@
 defined('ABSPATH') || exit;
 $gdaily_addons = apply_filters('gdaily_theme_plugins', [
     'gdaily-media-cleaner' => true,
+    'gdaily-thumbnails' => true,
     'gdaily-comments' => getenv('GDAILY_COMMENTS_ENABLED') === '1',
     'gdaily-post-media' => true,
 ]);

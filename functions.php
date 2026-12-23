@@ -32,6 +32,9 @@ if (!function_exists('gdaily_file_theme_template')) {
  * Extensions (擴展功能)
  * ==============================================================================
  */
+/* 新聞文章 */
+require_once get_template_directory() . '/function/News/news.php';
+
 /* Carbon Fields */
 require_once get_template_directory() . '/function/Extensions/carbon_fields.php';
 

@@ -5,6 +5,8 @@ $gdaily_addons = apply_filters('gdaily_theme_plugins', [
     'gdaily-media-cleaner' => true,
     'gdaily-thumbnails' => true,
     'gdaily-frontend-colors' => true,
+    'gdaily-code-inserter' => true,
+    'gdaily-related-articles' => true,
     'gdaily-comments' => getenv('GDAILY_COMMENTS_ENABLED') === '1',
     'gdaily-post-media' => true,
 ]);

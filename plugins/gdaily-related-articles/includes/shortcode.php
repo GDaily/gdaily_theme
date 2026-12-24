@@ -1,22 +1,9 @@
 <?php
+namespace GDaily\RelatedArticles;
 
-// 支持 Advanced Editor Tools 外掛
-add_filter('mce_external_plugins', 'gd_register_url_box_mce_plugin');
-add_filter('mce_buttons', 'gd_register_url_box_mce_button');
+defined('ABSPATH') || exit;
 
-function gd_register_url_box_mce_plugin($plugins)
-{
-    $plugins['gd_url_box'] = get_template_directory_uri() . '/js/url-box-tinymce-plugin.js';
-    return $plugins;
-}
-
-function gd_register_url_box_mce_button($buttons)
-{
-    array_push($buttons, 'gd_url_box_button');
-    return $buttons;
-}
-
-function gd_url_box_shortcode($atts)
+function render_related_article($atts)
 {
 
     $atts = shortcode_atts(array(
@@ -102,14 +89,6 @@ function gd_url_box_shortcode($atts)
                     </p>
                 </div>
             </div>
-            <!-- 右下角標籤 -->
-            <div class="absolute items-center hidden gap-1 bottom-1 right-2 md:flex">
-                <span class="bg-white flex  text-gray-800 text-xs font-semibold px-2 py-0.5 rounded">
-                    <img src="<?php echo get_template_directory_uri(); ?>/source/img/book-svgrepo-com.svg" alt="延伸閱讀" class="w-4 h-4 mr-1">
-                    <span>延伸閱讀</span>
-                </span>
-
-            </div>
         </article>
 
 
@@ -119,4 +98,4 @@ function gd_url_box_shortcode($atts)
 <?php
     return ob_get_clean();
 }
-add_shortcode('url_box', 'gd_url_box_shortcode');
+add_shortcode('url_box', __NAMESPACE__ . '\\render_related_article');

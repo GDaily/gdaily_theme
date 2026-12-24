@@ -245,6 +245,60 @@ code.multiline::before {
   box-shadow: 20px 0 #ffbd2e, 40px 0 #28c940;
   /* 黃 & 綠 */
 }
+
+/* Article code: a subtle inline chip and a readable code panel. */
+.entry-content code {
+  max-width: 100%;
+  padding: 0.12em 0.42em;
+  border: 1px solid #d8e1ef;
+  border-radius: 5px;
+  background: #f1f5fa;
+  color: #244c76;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: baseline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.entry-content code.multiline,
+.entry-content pre code {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.15rem;
+  border: 1px solid #33445e;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #e5edf8;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.entry-content code.multiline::before {
+  content: none;
+}
+
+.entry-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (hover: hover) {
+  .entry-content code::after {
+    top: -0.4rem;
+    right: 0;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: #334155;
+    font-family: sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+  }
+}
 /* Keep article titles readable and align metadata across cards. */
 .gdaily-card-web {
   display: flex;

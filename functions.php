@@ -56,7 +56,6 @@ require_once get_template_directory() . '/function/Extensions/re_search.php';
 require_once get_template_directory() . '/function/Extensions/wpbeginner_numeric_posts_nav.php';
 
 /* 短代碼 */
-require_once get_template_directory() . '/function/Extensions/url_short_code.php';
 require_once get_template_directory() . '/function/Extensions/adsense_short_code.php';
 
 /**

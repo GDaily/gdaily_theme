@@ -1,0 +1,118 @@
+.entry-content .gdaily-code-shell {
+    all: revert;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 1.5rem auto;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    background: #0f172a;
+    box-shadow: 0 16px 40px -16px rgba(15, 23, 42, .45);
+}
+
+.entry-content .gdaily-code-shell .gdaily-code-toolbar {
+    all: revert;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 12px 8px 20px;
+    border-bottom: 1px solid #263349;
+    background: #162036;
+    color: #e2e8f0;
+    font: 500 14px/1.5 system-ui, sans-serif;
+}
+
+.entry-content .gdaily-code-shell .gdaily-code-heading { all: revert; box-sizing: border-box; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.entry-content .gdaily-code-shell .gdaily-code-title { all: revert; display: block; min-width: 0; overflow: hidden; color: #e2e8f0; font: 500 14px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+.entry-content .gdaily-code-shell .gdaily-code-tag { all: revert; box-sizing: border-box; display: block; flex: none; padding: 2px 8px; border: 1px solid #334155; border-radius: 6px; color: #a5b4cb; font: 500 12px/1.5 system-ui, sans-serif; }
+.entry-content .gdaily-code-shell .gdaily-code-copy {
+    all: revert;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 112px;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid #3b4a66;
+    border-radius: 9px;
+    background: #222e47;
+    color: #f1f5f9;
+    font: inherit;
+    cursor: pointer;
+}
+.entry-content .gdaily-code-shell .gdaily-code-copy:hover { background: #33445f; }
+.entry-content .gdaily-code-shell .gdaily-code-copy:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.entry-content .gdaily-code-shell .gdaily-code-copy > svg { display: block; width: 16px; height: 16px; flex: none; }
+.entry-content .gdaily-code-shell .gdaily-code-copy > span { all: revert; font: inherit; color: inherit; }
+
+.entry-content .gdaily-code-shell pre.gdaily-code-block {
+    all: revert;
+    box-sizing: border-box;
+    display: block;
+    position: relative;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    background: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: #526984 #162036;
+}
+.entry-content .gdaily-code-shell pre.gdaily-code-block::-webkit-scrollbar { height: 9px; width: 9px; }
+.entry-content .gdaily-code-shell pre.gdaily-code-block::-webkit-scrollbar-track { background: #162036; border-radius: 0 0 12px 12px; }
+.entry-content .gdaily-code-shell pre.gdaily-code-block::-webkit-scrollbar-thumb { border: 2px solid #162036; border-radius: 999px; background: #526984; }
+.entry-content .gdaily-code-shell pre.gdaily-code-block::-webkit-scrollbar-thumb:hover { background: #7890ad; }
+.entry-content .gdaily-code-shell pre.gdaily-code-block > code {
+    all: revert;
+    box-sizing: border-box;
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 18px 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #e2e8f0;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 30px;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    -webkit-user-select: text;
+    user-select: text;
+}
+.entry-content .gdaily-code-shell pre.gdaily-code-block > code span { all: revert; font: inherit; color: inherit; white-space: inherit; }
+.entry-content .gdaily-code-shell pre.gdaily-code-numbered > code { padding-left: 56px; }
+.entry-content .gdaily-code-shell code::after, .entry-content .gdaily-code-shell code::before { content: none; }
+.entry-content .gdaily-code-shell .gdaily-code-gutter {
+    all: revert;
+    position: absolute;
+    top: 18px;
+    left: 0;
+    box-sizing: border-box;
+    width: 56px;
+    padding-right: 18px;
+    color: #7c8aa3;
+    font: 15px/30px ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    text-align: right;
+    white-space: pre;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .entry-content .gdaily-code-shell .gdaily-code-toolbar { gap: 8px; padding-left: 14px; }
+    .entry-content .gdaily-code-shell .gdaily-code-heading { gap: 6px; }
+    .entry-content .gdaily-code-shell .gdaily-code-copy { min-width: 76px; padding: 0 10px; }
+}

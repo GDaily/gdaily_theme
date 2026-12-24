@@ -97,15 +97,35 @@ add_action('comment_form_top', static function (): void {
             echo '<details class="gdaily-telegram-choice">';
             printf('<summary>%s<span>Telegram 登入</span></summary>', $logo);
             echo '<div class="gdaily-telegram-options">';
-            printf('<a href="%s">網頁登入</a>', esc_url($url));
-            printf('<a href="%s">掃 QR Code</a>', esc_url($qr_url));
+            printf('<a href="%s" rel="nofollow">網頁登入</a>', esc_url($url));
+            printf('<a href="%s" rel="nofollow">掃 QR Code</a>', esc_url($qr_url));
             echo '</div></details>';
         } else {
-            printf('<a href="%s">%s<span>%s</span></a>', esc_url($url), $logo, esc_html($label));
+            printf('<a href="%s" rel="nofollow">%s<span>%s</span></a>', esc_url($url), $logo, esc_html($label));
         }
     }
     echo '</div>';
 });
+
+add_filter('comment_text', static function (string $text): string {
+    $tags = new \WP_HTML_Tag_Processor($text);
+    while ($tags->next_tag('a')) {
+        $href = $tags->get_attribute('href');
+        if (!is_string($href) || !preg_match('~^(?:https?:)?//~i', $href)) {
+            continue;
+        }
+        $absolute_href = str_starts_with($href, '//') ? 'https:' . $href : $href;
+        if (wp_is_internal_link($absolute_href)) {
+            continue;
+        }
+        $rel = preg_split('/\s+/', trim((string) $tags->get_attribute('rel')), -1, PREG_SPLIT_NO_EMPTY);
+        if (!in_array('nofollow', array_map('strtolower', $rel), true)) {
+            $rel[] = 'nofollow';
+            $tags->set_attribute('rel', implode(' ', $rel));
+        }
+    }
+    return $tags->get_updated_html();
+}, 20);
 
 function render_comment(\WP_Comment $comment, array $args, int $depth): void
 {
